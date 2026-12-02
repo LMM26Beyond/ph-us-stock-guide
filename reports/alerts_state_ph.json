@@ -1,10 +1,8 @@
 {
- "date": "2026-11-27",
+ "date": "2026-12-02",
  "regime": "Downtrend",
  "buys": [
-  "AEV",
-  "LTG",
-  "PNB",
-  "AC"
+  "MWIDE",
+  "PNB"
  ]
 }
