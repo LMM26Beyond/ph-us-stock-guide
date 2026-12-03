@@ -1,6 +1,6 @@
 # United States — market guide
 
-Data up to **Wed 02 Dec 2026**. Generated 02 Dec 2026.
+Data up to **Thu 03 Dec 2026**. Generated 03 Dec 2026.
 
 > This is an automated technical analysis of past prices, not licensed financial advice. Signals are probabilities, not certainties. Check the company news and fundamentals and size every position so a stop-out is affordable.
 
@@ -10,11 +10,11 @@ No clear direction.
 
 | | |
 |---|---|
-| S&P 500 | 7,418.13 |
-| vs 50-day average | -2.1% |
-| vs 200-day average | +0.8% |
-| 1 month / 3 months / 12 months | -1.6% / -3.2% / +8.9% |
-| RSI (14) | 50 |
+| S&P 500 | 7,405.98 |
+| vs 50-day average | -2.2% |
+| vs 200-day average | +0.6% |
+| 1 month / 3 months / 12 months | -2.2% / -4.4% / +8.4% |
+| RSI (14) | 49 |
 | Candles (last 3 days) | none |
 | Stocks above their 200-day average | 47% |
 
@@ -24,26 +24,26 @@ Liquid stocks with a score of 70 or more, above their 200-day average, not overe
 
 | Stock | Name | Close | Score | 3 mo | 12 mo | RSI | P/E | P/B | ROE | Profit growth | Div yield | Recent candles |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| CBRL | Cracker Barrel Old Country Store | $74.61 | 90 | +36% | +161% | 60 | 52.7 | 3.5 | +7% | -32% | 1.3% |  |
-| STGW | Stagwell Inc. - Class A Common S | $11.90 | 89 | +35% | +125% | 69 | n/m | 4.3 | +4% | n/m | – | bearish harami |
-| RSKD | Riskified Ltd. Class A Ordinary  | $10.53 | 89 | +58% | +118% | 65 | – | – | -9% | +21% | – |  |
-| SN | SharkNinja, Inc. Ordinary Shares | $252.34 | 89 | +44% | +149% | 72 | 50.7 | 11.3 | +22% | +60% | 0.4% |  |
-| CRL | Charles River Laboratories Inter | $363.27 | 89 | +25% | +106% | 62 | loss | 5.4 | -4% | n/m | – |  |
-| LIND | Lindblad Expeditions Holdings In | $40.36 | 89 | +59% | +237% | 66 | loss | loss | – | +5% | – |  |
-| KNSA | Kiniksa Pharmaceuticals Internat | $104.12 | 89 | +30% | +154% | 65 | – | – | +8% | +237% | – |  |
-| GMAB | Genmab A/S - American Depositary | $58.76 | 89 | +72% | +87% | 71 | – | – | – | – | – |  |
-| TGTX | TG Therapeutics, Inc. - Common S | $70.97 | 88 | +25% | +124% | 67 | 24.0 | 18.8 | +78% | n/m | – |  |
-| AMPL | Amplitude, Inc. - Class A Common | $19.60 | 88 | +47% | +91% | 71 | – | – | -69% | +6% | – |  |
-| VCTR | Victory Capital Holdings, Inc. - | $127.40 | 88 | +14% | +107% | 64 | 23.9 | 3.3 | +14% | +14% | 1.5% |  |
-| NWL | Newell Brands Inc. - Common Stoc | $6.96 | 88 | +16% | +83% | 70 | loss | 1.3 | -12% | -32% | 4.0% |  |
-| ELVN | Enliven Therapeutics, Inc.  - Co | $53.79 | 88 | -9% | +171% | 64 | loss | 4.5 | -12% | -16% | – | bullish marubozu |
-| AMRX | Amneal Pharmaceuticals, Inc. - C | $22.83 | 88 | +26% | +85% | 66 | n/m | 15.0 | +14% | +162% | – | bearish engulfing |
-| BOX | Box, Inc. Class A Common Stock | $49.55 | 87 | +43% | +69% | 73 | 58.9 | loss | – | -53% | – | bullish marubozu, bearish marubozu |
-| BJRI | BJ's Restaurants, Inc. - Common  | $62.41 | 87 | +3% | +68% | 56 | 28.0 | 3.3 | +12% | +192% | 0.7% | bearish harami, bullish marubozu |
-| ELF | e.l.f. Beauty, Inc. Common Stock | $122.56 | 87 | +14% | +60% | 63 | n/m | 5.9 | +2% | -77% | 1.5% | three white soldiers, three white soldiers |
-| GIC | Global Industrial Company Common | $46.44 | 87 | +19% | +64% | 61 | 24.6 | 5.0 | +20% | +18% | 2.2% |  |
-| GEO | Geo Group Inc (The) REIT | $32.98 | 87 | +8% | +104% | 62 | 17.2 | 2.8 | +16% | n/m | 0.0% |  |
-| PTGX | Protagonist Therapeutics, Inc. - | $143.98 | 87 | -1% | +68% | 60 | loss | 8.7 | -12% | -147% | – | dark cloud cover |
+| TGTX | TG Therapeutics, Inc. - Common S | $70.48 | 89 | +24% | +130% | 66 | 23.8 | 18.6 | +78% | n/m | – |  |
+| SN | SharkNinja, Inc. Ordinary Shares | $257.99 | 89 | +47% | +154% | 74 | 51.8 | 11.5 | +22% | +60% | 0.4% | bullish marubozu |
+| STGW | Stagwell Inc. - Class A Common S | $11.62 | 89 | +31% | +117% | 63 | 99.0 | 4.2 | +4% | n/m | – | hanging man, bearish harami |
+| CRL | Charles River Laboratories Inter | $359.54 | 89 | +23% | +106% | 60 | loss | 5.3 | -4% | n/m | – | bearish harami |
+| KNSA | Kiniksa Pharmaceuticals Internat | $105.10 | 89 | +31% | +162% | 66 | – | – | +8% | +237% | – |  |
+| GMAB | Genmab A/S - American Depositary | $59.94 | 89 | +74% | +89% | 73 | – | – | – | – | – |  |
+| LIND | Lindblad Expeditions Holdings In | $40.41 | 89 | +55% | +242% | 66 | loss | loss | – | +5% | – |  |
+| AMRX | Amneal Pharmaceuticals, Inc. - C | $23.46 | 88 | +31% | +96% | 70 | n/m | 15.4 | +14% | +162% | – | bullish marubozu |
+| AMPL | Amplitude, Inc. - Class A Common | $19.41 | 88 | +43% | +86% | 69 | – | – | -69% | +6% | – |  |
+| OSPN | OneSpan Inc. - Common Stock | $24.65 | 88 | +47% | +100% | 65 | 12.5 | 3.2 | +26% | +28% | 0.5% |  |
+| ELVN | Enliven Therapeutics, Inc.  - Co | $53.49 | 88 | -10% | +160% | 63 | loss | 4.5 | -12% | -16% | – | bearish harami |
+| VCTR | Victory Capital Holdings, Inc. - | $128.21 | 88 | +13% | +111% | 65 | 24.0 | 3.3 | +14% | +14% | 1.5% |  |
+| RVTY | Revvity, Inc. Common Stock | $155.86 | 87 | +19% | +52% | 53 | 72.1 | 2.4 | +3% | -11% | 0.2% | bearish harami, bearish engulfing |
+| CBLL | CeriBell, Inc. - Common Stock | $29.47 | 87 | +20% | +75% | 60 | loss | 9.7 | -45% | -32% | – |  |
+| PTGX | Protagonist Therapeutics, Inc. - | $143.08 | 87 | -4% | +69% | 59 | loss | 8.6 | -12% | -147% | – | bearish harami, dark cloud cover |
+| ELF | e.l.f. Beauty, Inc. Common Stock | $125.23 | 87 | +17% | +69% | 66 | n/m | 6.0 | +2% | -77% | 1.4% | bullish marubozu, three white soldiers |
+| GEO | Geo Group Inc (The) REIT | $34.68 | 87 | +12% | +109% | 68 | 18.0 | 2.9 | +16% | n/m | 0.0% | bullish marubozu |
+| CXW | CoreCivic, Inc. Common Stock | $32.47 | 87 | -4% | +78% | 58 | 23.0 | 1.2 | +5% | +336% | 0.0% |  |
+| BJRI | BJ's Restaurants, Inc. - Common  | $64.68 | 87 | +10% | +74% | 61 | 29.0 | 3.5 | +12% | +192% | 0.7% | bearish harami |
+| TGT | Target Corporation Common Stock | $175.95 | 87 | +7% | +94% | 66 | 21.5 | 4.3 | +20% | -9% | 2.6% | bearish harami |
 
 **How much to buy.** Split the money you set aside for US stocks into 40 equal parts and put one part in each pick, working down the list as you have free parts: with $10,000 that is $250 a stock. Holding fewer stocks made the swings bigger without raising the return in [the back-test](backtest_us.md). Run the portfolio command with your cash in portfolio.csv to get share counts.
 
@@ -55,37 +55,37 @@ Liquid stocks with the weakest scores: falling trend and lagging the market. If 
 
 | Stock | Name | Close | Score | 3 mo | 12 mo | RSI | P/E | P/B | ROE | Profit growth | Div yield | Recent candles |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| SMX | SMX (Security Matters) Public Li | $3.50 | 10 | -78% | -99% | 48 | – | – | – | – | – |  |
-| CSIQ | Canadian Solar Inc. - Common Sha | $5.52 | 10 | -59% | -80% | 31 | loss | 0.1 | -4% | -389% | – | inverted hammer |
-| PONY | Pony AI Inc. - American Deposita | $3.21 | 10 | -54% | -77% | 26 | loss | 0.8 | -8% | +51% | – |  |
-| BETR | Better Home & Finance Holding Co | $12.53 | 11 | +2% | -72% | 37 | – | – | -684% | +20% | – |  |
-| RUN | Sunrun Inc. - Common Stock | $7.38 | 11 | -18% | -60% | 47 | 4.0 | 0.5 | +12% | +116% | – |  |
-| JOBY | Joby Aviation, Inc. Common Stock | $3.86 | 11 | -43% | -71% | 38 | loss | 2.2 | -53% | -53% | 0.0% |  |
-| WRD | WeRide Inc. - American Depositar | $3.23 | 11 | -44% | -62% | 37 | – | – | – | – | – |  |
-| ALHC | Alignment Healthcare, Inc. - Com | $6.33 | 11 | -53% | -67% | 36 | loss | 4.8 | -0% | +99% | – | bullish harami |
-| XPEV | XPeng Inc. American depositary s | $8.29 | 11 | -25% | -61% | 38 | – | – | -8% | – | – |  |
-| JKS | Jinko Holdings Limited American  | $7.48 | 11 | -40% | -71% | 38 | loss | 0.7 | -28% | n/m | – | hanging man |
-| FUBO | FuboTV Inc. Class A Common Stock | $5.92 | 12 | -47% | -83% | 36 | loss | 2.9 | -4% | +80% | – |  |
-| PLAY | Dave & Buster's Entertainment, I | $5.96 | 12 | -36% | -66% | 37 | loss | 2.4 | -55% | -184% | 10.4% |  |
-| MNRO | Monro, Inc.  - Common Stock | $6.69 | 12 | -46% | -64% | 21 | 96.4 | 0.4 | +0% | +142% | – |  |
-| DY | Dycom Industries, Inc. Common St | $195.46 | 12 | -34% | -44% | 42 | 20.7 | 2.8 | +14% | +20% | – |  |
-| CCB | Coastal Financial Corporation -  | $37.23 | 12 | -23% | -67% | 36 | 12.1 | 1.2 | +10% | +4% | – |  |
-| BIDU | Baidu, Inc. - American Depositar | $65.70 | 12 | -30% | -45% | 34 | – | – | +2% | -75% | – |  |
-| ORCL | Oracle Corporation Common Stock | $107.11 | 12 | -27% | -47% | 41 | 19.0 | 4.9 | +26% | +37% | 0.2% |  |
-| GT | The Goodyear Tire & Rubber Compa | $3.37 | 12 | -46% | -61% | 26 | loss | 0.4 | -65% | n/m | 0.0% | hammer |
-| GDS | GDS Holdings Limited - American  | $13.10 | 12 | -57% | -62% | 26 | – | – | – | – | – | inverted hammer, inverted hammer, bullish harami |
-| FLO | Flowers Foods, Inc. Common Stock | $4.63 | 13 | -31% | -57% | 32 | 11.7 | 0.7 | +6% | -66% | 21.2% |  |
+| OMH | Ohmyhome Limited - Class A Ordin | $3.17 | 10 | +3% | -93% | 46 | loss | 18.9 | -192% | -125% | – |  |
+| CSIQ | Canadian Solar Inc. - Common Sha | $4.42 | 10 | -67% | -83% | 26 | loss | 0.1 | -4% | -389% | – | inverted hammer |
+| CCB | Coastal Financial Corporation -  | $37.30 | 11 | -24% | -65% | 37 | 12.1 | 1.2 | +10% | +4% | – | three black crows |
+| BETR | Better Home & Finance Holding Co | $12.30 | 11 | -7% | -72% | 37 | – | – | -684% | +20% | – |  |
+| JOBY | Joby Aviation, Inc. Common Stock | $3.94 | 11 | -43% | -72% | 39 | loss | 2.3 | -53% | -53% | 0.0% |  |
+| RUN | Sunrun Inc. - Common Stock | $7.17 | 11 | -20% | -61% | 44 | 3.9 | 0.5 | +12% | +116% | – |  |
+| JKS | Jinko Holdings Limited American  | $7.64 | 11 | -37% | -70% | 40 | loss | 0.7 | -28% | n/m | – |  |
+| FUBO | FuboTV Inc. Class A Common Stock | $5.67 | 11 | -51% | -84% | 33 | loss | 2.8 | -4% | +80% | – | bearish harami |
+| XPEV | XPeng Inc. American depositary s | $8.24 | 11 | -26% | -58% | 38 | – | – | -8% | – | – |  |
+| PLAY | Dave & Buster's Entertainment, I | $6.08 | 12 | -30% | -65% | 38 | loss | 2.4 | -55% | -184% | 10.2% | hammer |
+| ALIT | Alight, Inc. Class A Common Stoc | $10.00 | 12 | -33% | -78% | 47 | loss | 4.6 | -316% | n/m | – | hanging man, bearish harami |
+| BBW | Build-A-Bear Workshop, Inc. Comm | $17.81 | 12 | -39% | -66% | 24 | 4.2 | 1.4 | +33% | +1% | – | dragonfly doji, bullish harami |
+| GT | The Goodyear Tire & Rubber Compa | $3.31 | 12 | -46% | -62% | 30 | loss | 0.4 | -65% | n/m | 0.0% | piercing line, bearish marubozu |
+| MNRO | Monro, Inc.  - Common Stock | $7.50 | 12 | -40% | -60% | 30 | n/m | 0.4 | +0% | +142% | – | bullish engulfing |
+| QDEL | QuidelOrtho Corporation - Common | $8.49 | 12 | -39% | -68% | 35 | loss | 0.3 | -63% | +45% | – | bullish engulfing |
+| PZZA | Papa John's International, Inc.  | $18.98 | 12 | -16% | -55% | 46 | 20.5 | loss | – | -63% | 9.7% |  |
+| XXI | Twenty One Capital, Inc. Class A | $3.73 | 12 | -42% | -70% | 30 | – | – | – | – | – |  |
+| KRMN | Karman Holdings Inc. Common Stoc | $33.52 | 13 | -17% | -47% | 48 | n/m | 10.1 | +4% | +37% | – |  |
+| WB | Weibo Corporation - American Dep | $5.04 | 13 | -25% | -52% | 22 | – | – | +11% | +49% | – | bullish harami |
+| FLUT | Flutter Entertainment plc Ordina | $71.06 | 13 | -31% | -66% | 43 | – | 1.6 | – | – | – |  |
 
 ## Signals that have worked here
 
 From the history study ([full table](signals_us.md)). Only these count in the score.
 
-- **rsi oversold exit** (up): -0.11% vs the index over 10 days, right way 47% of 65,808 times — works in reverse
-- **golden cross** (up): -0.28% vs the index over 10 days, right way 47% of 15,471 times — works in reverse
-- **volume surge up** (up): -1.38% vs the index over 10 days, right way 44% of 89,901 times — works in reverse
-- **rsi overbought exit** (down): -0.17% vs the index over 10 days, right way 54% of 99,045 times — works as expected
-- **breakdown 52w low** (down): -0.26% vs the index over 10 days, right way 51% of 64,707 times — works as expected
-- **volume surge down** (down): -0.37% vs the index over 10 days, right way 53% of 82,302 times — works as expected
+- **rsi oversold exit** (up): -0.11% vs the index over 10 days, right way 47% of 65,878 times — works in reverse
+- **golden cross** (up): -0.28% vs the index over 10 days, right way 47% of 15,477 times — works in reverse
+- **volume surge up** (up): -1.38% vs the index over 10 days, right way 44% of 90,127 times — works in reverse
+- **rsi overbought exit** (down): -0.17% vs the index over 10 days, right way 54% of 99,066 times — works as expected
+- **breakdown 52w low** (down): -0.26% vs the index over 10 days, right way 51% of 64,757 times — works as expected
+- **volume surge down** (down): -0.37% vs the index over 10 days, right way 53% of 82,441 times — works as expected
 
 ## Has the score worked?
 
