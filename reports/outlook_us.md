@@ -18,6 +18,6 @@ Track records built from data up to Dec 2022 only, then tested on 476,139 stock-
 
 ## Today
 
-Leans up: 0, Leans down: 0, No clear edge: 1223 stocks.
+Leans up: 0, Leans down: 0, No clear edge: 1202 stocks.
 
 Candle patterns are a weak signal on their own: most of them barely move the odds, and several work the opposite way from the textbook (see the signals report). Use the outlook as one input next to the trend score, not as a forecast.
