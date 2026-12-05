@@ -1,6 +1,6 @@
 # Philippines (PSE) — market guide
 
-Data up to **Fri 04 Dec 2026**. Generated 04 Dec 2026.
+Data up to **Fri 04 Dec 2026**. Generated 05 Dec 2026.
 
 > This is an automated technical analysis of past prices, not licensed financial advice. Signals are probabilities, not certainties. Check the company news and fundamentals and size every position so a stop-out is affordable.
 
@@ -16,7 +16,7 @@ Most stocks fall with the market in a downtrend. Expect bigger swings and consid
 | 1 month / 3 months / 12 months | -1.9% / -6.3% / -0.8% |
 | RSI (14) | 47 |
 | Candles (last 3 days) | bearish harami, bullish marubozu |
-| Stocks above their 200-day average | 23% |
+| Stocks above their 200-day average | 20% |
 
 PSEi before the first recorded real value is rebuilt from the AETF PSEi-tracker ETF, scaled to index points.
 
@@ -28,9 +28,9 @@ Liquid stocks with a score of 70 or more, above their 200-day average, not overe
 
 | Stock | Name | Close | Min. buy | Score | 3 mo | 12 mo | RSI | P/E | P/B | ROE | Profit growth | Div yield | Recent candles |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| PNB | Philippine National Bank | ₱85.00 | ₱850 | 86 | +9% | +63% | 62 | 4.4 | 0.5 | +11% | +15% | 5.4% | bearish engulfing, bearish marubozu, bullish marubozu |
-| DD | DoubleDragon Corporation | ₱13.12 | ₱1,312 | 74 | +8% | +37% | 64 | loss | 0.6 | -1% | +4% | 0.0% |  |
-| LTG | LT Group, Inc. | ₱15.72 | ₱1,572 | 70 | +3% | +6% | 59 | 5.0 | 0.6 | +13% | +14% | 5.8% |  |
+| PNB | Philippine National Bank | ₱85.25 | ₱852 | 86 | +14% | +63% | 62 | 4.4 | 0.5 | +11% | +15% | 5.4% | bearish engulfing, bearish marubozu, bullish marubozu |
+| DD | DoubleDragon Corporation | ₱12.70 | ₱1,270 | 79 | +5% | +32% | 50 | loss | 0.6 | -1% | +4% | 0.0% | bearish marubozu |
+| LTG | LT Group, Inc. | ₱15.32 | ₱1,532 | 75 | +1% | +1% | 49 | 5.0 | 0.6 | +13% | +14% | 5.8% | bearish engulfing, bearish marubozu |
 
 **How much to buy.** Split the money you set aside for PSE stocks into 10 equal parts and put one part in each pick, working down the list as you have free parts: with ₱100,000 that is ₱10,000 a stock. Holding fewer stocks made the swings bigger without raising the return in [the back-test](backtest_ph.md). *Min. buy* is the cost of one PSE board lot, the smallest amount you can buy. Run the portfolio command with your cash in portfolio.csv to get share counts.
 
@@ -42,22 +42,20 @@ Liquid stocks with the weakest scores: falling trend and lagging the market. If 
 
 | Stock | Name | Close | Min. buy | Score | 3 mo | 12 mo | RSI | P/E | P/B | ROE | Profit growth | Div yield | Recent candles |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| CNVRG | Converge Information and Communi | ₱7.81 | ₱781 | 15 | -14% | -44% | 27 | 5.1 | 0.8 | +16% | -9% | 6.0% |  |
-| GSMI | Ginebra San Miguel,  Inc. | ₱206.20 | ₱2,062 | 16 | -10% | -27% | 42 | 6.7 | 2.1 | +32% | +4% | 7.5% |  |
-| PLUS | DigiPlus Interactive Corp. | ₱5.10 | ₱510 | 16 | -48% | -81% | 39 | 1.9 | 0.5 | +24% | -12% | 17.7% | bullish engulfing |
-| BLOOM | Bloomberry Resorts Corporation | ₱1.66 | ₱1,660 | 18 | -28% | -41% | 31 | loss | 0.3 | -6% | n/m | 0.0% |  |
-| ALI | Ayala Land, Inc. | ₱12.38 | ₱1,238 | 19 | -17% | -38% | 17 | 5.4 | 0.6 | +10% | -18% | 5.5% |  |
-| SCC | Semirara Mining and Power Corpor | ₱10.00 | ₱1,000 | 21 | -42% | -65% | 49 | 2.7 | 0.6 | +21% | +11% | 0.0% |  |
-| FB | San Miguel Food and Beverage, In | ₱43.65 | ₱4,365 | 22 | -8% | -17% | 44 | 9.2 | 1.9 | +21% | -9% | 11.0% | bullish harami |
-| AREIT | AREIT, Inc. | ₱32.85 | ₱3,285 | 22 | -11% | -22% | 22 | – | 0.9 | – | +31% | 7.5% | inverted hammer, bullish harami |
-| TEL | PLDT Inc. | ₱925.00 | ₱9,250 | 22 | -19% | -28% | 27 | 7.3 | 1.6 | +22% | -8% | 9.8% | bullish harami |
-| MYNLD | Maynilad Water Services, Inc. | ₱15.14 | ₱1,514 | 23 | -19% | -2% | 36 | 6.8 | 1.0 | +14% | +11% | 7.7% |  |
-| ACEN | ACEN CORPORATION | ₱2.10 | ₱2,100 | 24 | -23% | -11% | 31 | 16.3 | 0.6 | +3% | +84% | 2.3% |  |
-| CREIT | Citicore Energy REIT Corp. | ₱2.79 | ₱2,790 | 24 | -13% | -20% | 53 | 12.4 | 3.7 | +30% | -0% | 7.5% | bullish engulfing |
-| DMC | DMCI Holdings, Inc. | ₱6.26 | ₱626 | 24 | -19% | -37% | 43 | 4.4 | 0.6 | +14% | +27% | 4.7% |  |
-| JGS | JG Summit Holdings, Inc. | ₱16.86 | ₱1,686 | 24 | -18% | -22% | 48 | loss | 0.4 | -33% | -33% | 2.8% |  |
-| MREIT | MREIT, Inc. | ₱13.18 | ₱1,318 | 24 | -4% | -6% | 38 | 13.9 | 0.8 | +5% | +56% | 8.0% | bearish engulfing, bullish engulfing |
-| MRC | MRC Allied, Inc. | ₱0.57 | ₱570 | 25 | -19% | -42% | 45 | – | 0.5 | – | n/m | 0.0% | shooting star |
+| CNVRG | Converge Information and Communi | ₱7.75 | ₱775 | 14 | -15% | -46% | 26 | 5.1 | 0.8 | +16% | -9% | 6.0% |  |
+| PLUS | DigiPlus Interactive Corp. | ₱4.90 | ₱4,900 | 16 | -49% | -82% | 36 | 1.9 | 0.5 | +24% | -12% | 17.7% | bullish engulfing |
+| GSMI | Ginebra San Miguel,  Inc. | ₱203.80 | ₱2,038 | 17 | -12% | -28% | 38 | 6.7 | 2.1 | +32% | +4% | 7.5% |  |
+| GTCAP | GT Capital Holdings, Inc. | ₱433.00 | ₱4,330 | 18 | -12% | -21% | 46 | 3.0 | 0.3 | +10% | -10% | 3.3% | hanging man, bullish engulfing |
+| BLOOM | Bloomberry Resorts Corporation | ₱1.65 | ₱1,650 | 19 | -28% | -41% | 29 | loss | 0.3 | -6% | n/m | 0.0% | inverted hammer |
+| ALI | Ayala Land, Inc. | ₱12.50 | ₱1,250 | 20 | -18% | -40% | 21 | 5.4 | 0.6 | +10% | -18% | 5.5% | bullish harami |
+| AREIT | AREIT, Inc. | ₱32.00 | ₱3,200 | 20 | -15% | -25% | 18 | – | 0.9 | – | +31% | 7.5% | inverted hammer, bullish harami |
+| MRC | MRC Allied, Inc. | ₱0.57 | ₱570 | 21 | -20% | -41% | 45 | – | 0.5 | – | n/m | 0.0% | bullish marubozu, shooting star |
+| TEL | PLDT Inc. | ₱901.00 | ₱9,010 | 21 | -21% | -31% | 24 | 7.3 | 1.6 | +22% | -8% | 9.8% | bullish harami |
+| SMPH | SM Prime Holdings, Inc. | ₱16.10 | ₱1,610 | 21 | -12% | -28% | 41 | 10.0 | 1.0 | +10% | -5% | 2.5% | bearish engulfing, bullish harami, bearish engulfing |
+| SCC | Semirara Mining and Power Corpor | ₱9.74 | ₱974 | 21 | -45% | -66% | 46 | 2.7 | 0.6 | +21% | +11% | 0.0% |  |
+| FB | San Miguel Food and Beverage, In | ₱44.00 | ₱4,400 | 22 | -6% | -16% | 47 | 9.2 | 1.9 | +21% | -9% | 11.0% | bullish harami |
+| DMC | DMCI Holdings, Inc. | ₱6.20 | ₱620 | 23 | -22% | -39% | 41 | 4.4 | 0.6 | +14% | +27% | 4.7% |  |
+| JGS | JG Summit Holdings, Inc. | ₱16.50 | ₱1,650 | 25 | -20% | -24% | 43 | loss | 0.4 | -33% | -33% | 2.8% |  |
 
 ## Signals that have worked here
 

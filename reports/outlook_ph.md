@@ -6,16 +6,16 @@ For each stock with a candle pattern in its last 3 candles, the chance it closes
 
 ## Did it work on new data?
 
-Track records built from data up to Dec 2022 only, then tested on 15,858 stock-days with a pattern from 2023-01-03 to 2026-11-18. On all of them, the stock was higher 10 days later 46% of the time.
+Track records built from data up to Dec 2022 only, then tested on 15,873 stock-days with a pattern from 2023-01-03 to 2026-11-19. On all of them, the stock was higher 10 days later 46% of the time.
 
 | Call | Cases | Expected to rise | Actually rose |
 |---|---:|---:|---:|
-| Leans up | 4,230 | 50% | 50% |
-| Leans down | 2,656 | 40% | 40% |
-| No clear edge | 8,972 | 46% | 46% |
+| Leans up | 4,232 | 50% | 50% |
+| Leans down | 2,660 | 40% | 40% |
+| No clear edge | 8,981 | 46% | 46% |
 
 ## Today
 
-Leans up: 31, Leans down: 13, No clear edge: 90 stocks.
+Leans up: 42, Leans down: 12, No clear edge: 77 stocks.
 
 Candle patterns are a weak signal on their own: most of them barely move the odds, and several work the opposite way from the textbook (see the signals report). Use the outlook as one input next to the trend score, not as a forecast.
