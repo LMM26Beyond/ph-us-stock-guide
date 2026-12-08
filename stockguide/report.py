@@ -4,7 +4,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from . import alerts, analysis, backtest, dashboard, fundamentals, outlook, patterns, score, storage, study
+from . import alerts, analysis, backtest, dashboard, fundamentals, outlook, patterns, score, storage, study, track
 from .config import BENCHMARK, DATA_DIR, REPORTS_DIR
 
 LABEL = {"ph": "Philippines (PSE)", "us": "United States"}
@@ -48,6 +48,10 @@ def analyze(market: str) -> None:
     (REPORTS_DIR / f"{market}.md").write_text(market_report(market, bench, today, stats, val))
     reg = regime(bench, today)
     new_alerts = alerts.run(market, bench.index[-1], reg[0], today)
+    paper = track.run(market, bench.index[-1], today, bench["close"].iloc[-1])
+    if paper:
+        alerts.add(market, bench.index[-1], paper)
+        new_alerts += paper
     for line in new_alerts:
         print(f"  alert: {line}")
     bt = backtest.run(market, (events, snaps))
@@ -55,7 +59,7 @@ def analyze(market: str) -> None:
     ol = outlook.write(market, events, bench, today)
     (REPORTS_DIR / f"outlook_{market}.md").write_text(outlook.to_markdown(market, ol))
     buys, avoid = buy_and_avoid(today)
-    dashboard.write(market, bench, today, reg, buys, avoid, bt, new_alerts)
+    dashboard.write(market, bench, today, reg, buys, avoid, bt, new_alerts, ol)
     print(f"  wrote reports/{market}.md, signals_{market}.md, backtest_{market}.md and outlook_{market}.md")
 
 

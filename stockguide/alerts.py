@@ -70,3 +70,12 @@ def run(market: str, day: pd.Timestamp, state: str, today: pd.DataFrame) -> list
     elif out.exists():
         out.unlink()
     return L
+
+
+def add(market: str, day: pd.Timestamp, lines: list) -> None:
+    """Add lines to today's alert text (written by run())."""
+    out = DATA_DIR / f"alerts_{market}.md"
+    label = "PSE" if market == "ph" else "US"
+    text = out.read_text() if out.exists() else f"### {label}, data of {day:%a %d %b %Y}\n\n"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text + "".join(f"- {x}\n" for x in lines))

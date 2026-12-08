@@ -96,6 +96,13 @@ jobs:
           { echo "@${{ github.repository_owner }} changes in today's reports:"; echo; for f in data/alerts_*.md; do cat "$f"; echo; done; } > alert.md
           gh issue comment "$n" --body-file alert.md
 
+      - name: Send alerts to Telegram
+        # Does nothing until the TELEGRAM_BOT_TOKEN secret is set (see README).
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m stockguide telegram
+
   # Publishes the dashboard to GitHub Pages. Needs Pages turned on once
   # (Settings > Pages > Source: GitHub Actions); until then this job fails
   # without failing the run.
