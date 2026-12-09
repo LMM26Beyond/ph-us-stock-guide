@@ -1,6 +1,6 @@
 # Candle outlook: Philippine stocks
 
-Market trend used: **Downtrend** (the index against its 50- and 200-day averages), data up to 2026-12-07.
+Market trend used: **Downtrend** (the index against its 50- and 200-day averages), data up to 2026-12-09.
 
 For each stock with a candle pattern in its last 3 candles, the chance it closes higher 10 trading days later is what happened after the same pattern on all stocks when the market was in the same trend, compared with the usual chance on any day in that trend. A gap of 3 points or more is called *Leans up* or *Leans down*. The app also shows each stock's own record with the pattern, for reference: mixing it into the call made the calls worse on new data, because one stock has too few cases.
 

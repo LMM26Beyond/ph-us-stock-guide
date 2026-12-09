@@ -1,6 +1,6 @@
 # Philippines (PSE) — market guide
 
-Data up to **Mon 07 Dec 2026**. Generated 08 Dec 2026.
+Data up to **Wed 09 Dec 2026**. Generated 09 Dec 2026.
 
 > This is an automated technical analysis of past prices, not licensed financial advice. Signals are probabilities, not certainties. Check the company news and fundamentals and size every position so a stop-out is affordable.
 
@@ -10,12 +10,12 @@ Most stocks fall with the market in a downtrend. Expect bigger swings and consid
 
 | | |
 |---|---|
-| PSEi | 5,608.30 |
-| vs 50-day average | -0.9% |
-| vs 200-day average | -5.3% |
-| 1 month / 3 months / 12 months | -1.7% / -6.4% / +1.2% |
-| RSI (14) | 51 |
-| Candles (last 3 days) | bearish harami, bullish marubozu |
+| PSEi | 5,562.04 |
+| vs 50-day average | -1.6% |
+| vs 200-day average | -6.0% |
+| 1 month / 3 months / 12 months | -2.1% / -6.7% / -0.9% |
+| RSI (14) | 48 |
+| Candles (last 3 days) | bearish harami |
 | Stocks above their 200-day average | 23% |
 
 PSEi before the first recorded real value is rebuilt from the AETF PSEi-tracker ETF, scaled to index points.
@@ -63,25 +63,25 @@ Liquid stocks with the weakest scores: falling trend and lagging the market. If 
 From the history study ([full table](signals_ph.md)). Only these count in the score.
 
 - **breakout 52w high** (up): +0.84% vs the index over 10 days, right way 48% of 3,585 times — works as expected
-- **bullish marubozu** (up): -0.21% vs the index over 10 days, right way 43% of 8,023 times — works in reverse
+- **bullish marubozu** (up): -0.21% vs the index over 10 days, right way 43% of 8,024 times — works in reverse
 - **bullish engulfing** (up): -0.27% vs the index over 10 days, right way 44% of 5,380 times — works in reverse
 - **macd cross up** (up): -0.28% vs the index over 10 days, right way 44% of 8,720 times — works in reverse
 - **piercing line** (up): -0.34% vs the index over 10 days, right way 47% of 530 times — works in reverse
 - **hammer** (up): -0.62% vs the index over 10 days, right way 44% of 4,811 times — works in reverse
 - **dragonfly doji** (up): -0.67% vs the index over 10 days, right way 42% of 2,553 times — works in reverse
-- **morning star** (up): -1.21% vs the index over 10 days, right way 36% of 458 times — works in reverse
+- **morning star** (up): -1.22% vs the index over 10 days, right way 36% of 458 times — works in reverse
 - **three white soldiers** (up): -1.66% vs the index over 10 days, right way 30% of 77 times — works in reverse
 - **gravestone doji** (down): +0.71% vs the index over 10 days, right way 52% of 1,413 times — works in reverse
-- **bearish marubozu** (down): +0.33% vs the index over 10 days, right way 49% of 9,995 times — works in reverse
-- **hanging man** (down): -0.25% vs the index over 10 days, right way 56% of 6,019 times — works as expected
+- **bearish marubozu** (down): +0.33% vs the index over 10 days, right way 49% of 10,001 times — works in reverse
+- **hanging man** (down): -0.25% vs the index over 10 days, right way 56% of 6,021 times — works as expected
 
 ## Has the score worked?
 
-Each past month-end (154 months), liquid stocks were split into five equal groups by score (without the candle part). Average return over the next month beyond the index:
+Each past month-end (155 months), liquid stocks were split into five equal groups by score (without the candle part). Average return over the next month beyond the index:
 
 | Score group | 1 (weakest) | 2 | 3 | 4 | 5 (strongest) |
 |---|---:|---:|---:|---:|---:|
-| Next month vs index | -0.31% | -0.40% | -0.65% | -0.35% | +0.67% |
+| Next month vs index | -0.36% | -0.40% | -0.66% | -0.37% | +0.60% |
 
-The strongest group beat the weakest in 56% of months (average gap +0.98% a month).
+The strongest group beat the weakest in 55% of months (average gap +0.97% a month).
 
