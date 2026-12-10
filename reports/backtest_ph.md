@@ -8,11 +8,11 @@ Costs per trade: 0.25% commission (min ₱20) + 12% VAT, 0.015% PSE and SCCP fee
 
 | Strategy | Yearly return | Total | Worst drop | Sharpe | Trades | Wins | Avg trade |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Current rules | +6.6% | +117.4% | -45.7% | 0.40 | 223 | 34% | +3.9% |
-| Old rules (3 × ATR trailing stop, no buys in a downtrend, sell below 50, no range limit) | -0.7% | -8.2% | -47.4% | 0.03 | 490 | 33% | -0.3% |
-| Current rules, smaller amounts in more volatile stocks | +4.8% | +77.9% | -33.9% | 0.38 | 226 | 35% | +3.9% |
+| Current rules | +6.6% | +117.1% | -45.7% | 0.40 | 223 | 34% | +3.9% |
+| Old rules (3 × ATR trailing stop, no buys in a downtrend, sell below 50, no range limit) | -0.7% | -8.4% | -47.4% | 0.03 | 490 | 33% | -0.3% |
+| Current rules, smaller amounts in more volatile stocks | +4.8% | +77.5% | -33.9% | 0.38 | 226 | 35% | +3.9% |
 | Current rules, half as many stocks | -0.3% | -4.1% | -59.6% | 0.12 | 111 | 34% | +1.1% |
-| Hold the index | -1.7% | -18.5% | -47.9% | -0.01 | – | – | – |
+| Hold the index | -1.7% | -19.2% | -47.9% | -0.01 | – | – | – |
 
 "Hold the index" is the PSEi with no costs and no dividends; the stock prices also exclude dividends, so the comparison is like for like.
 
@@ -23,7 +23,7 @@ The rule settings were the best of those tried on data up to Dec 2022, and the s
 | Period | Current rules | PSEi |
 |---|---:|---:|
 | To Dec 2022 (tuned) | +5.0% a year | -1.8% a year |
-| From Jan 2023 (test) | +9.3% a year | -1.3% a year |
+| From Jan 2023 (test) | +9.3% a year | -1.5% a year |
 
 ## Position size
 
@@ -53,7 +53,7 @@ The current rules put an equal amount in each of up to 10 stocks. Two alternativ
 | 2023 | -4.0% | +1.7% | -5.7% |
 | 2024 | +41.8% | +2.8% | +39.0% |
 | 2025 | +19.6% | -4.4% | +24.0% |
-| 2026 | -11.0% | -5.0% | -6.0% |
+| 2026 | -11.1% | -5.8% | -5.3% |
 
 ## Verdict
 
