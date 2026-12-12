@@ -29,6 +29,7 @@ HORIZON = 10      # trading days, about two weeks
 MIN_MARKET = 100  # fewer cases in today's trend: use the market's record in all trends
 LEAN = 0.03       # 3 percentage points away from the usual chance
 RECENT = 3        # patterns formed in the last 3 candles
+RECENT_DAYS = 30  # the app's "last 30 days" scorecard
 CANDLES = 120     # candles shown on the stock page
 SPLIT = pd.Timestamp("2022-12-31")
 PATTERNS = [k for k, v in patterns.DIRECTION.items() if v]
@@ -93,6 +94,14 @@ def validate(ev: pd.DataFrame) -> dict:
         g = day[day["call"] == name]
         res[k] = {"cases": int(len(g)), "rose": None if g.empty else float(g["up"].mean()),
                   "expected": None if g.empty else float(g["chance"].mean())}
+    # The same check on the last RECENT_DAYS trading days whose outcome is known.
+    dates = day.index.get_level_values("date")
+    last = day[dates >= dates.max() - pd.offsets.BDay(RECENT_DAYS)]
+    res["recent"] = {"from": f"{last.index.get_level_values('date').min():%Y-%m-%d}",
+                     "to": f"{dates.max():%Y-%m-%d}", "all_up": float(last["up"].mean())}
+    for k, name in (("up", "Leans up"), ("down", "Leans down")):
+        g = last[last["call"] == name]
+        res["recent"][k] = {"cases": int(len(g)), "rose": None if g.empty else float(g["up"].mean())}
     return res
 
 

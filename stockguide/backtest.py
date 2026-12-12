@@ -154,7 +154,9 @@ def _fundamentals_ok(g: pd.DataFrame, rules: Rules) -> pd.Series:
 
 
 def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
-             rules: Rules, capital: float, start=None) -> tuple[pd.Series, pd.DataFrame]:
+             rules: Rules, capital: float, start=None, log: list | None = None) -> tuple[pd.Series, pd.DataFrame]:
+    """Replay the rules day by day. If log is a list, a snapshot of the account is added to it on
+    every month-end (holdings with their entry price, close and score, and the orders placed)."""
     costs = COSTS[market]
     lots = market == "ph"
     opens, closes, atrs = px["open"], px["close"], px["atr"]
@@ -183,7 +185,7 @@ def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
             fee = costs.sell(value)
             cash += value - fee
             trades.append({"symbol": sym, "bought": q["date"], "sold": day, "why": why,
-                           "return": (value - fee) / q["cost"] - 1})
+                           "return": (value - fee) / q["cost"] - 1, "entry": q["entry"], "exit": p})
             del pending_sell[sym]
         if pending_buy:
             held_value = sum(q["shares"] * last_close.at[day, s] for s, q in pos.items()
@@ -203,7 +205,7 @@ def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
                 if value + fee > cash:
                     continue
                 cash -= value + fee
-                pos[sym] = {"shares": shares, "cost": value + fee, "date": day, "peak": p}
+                pos[sym] = {"shares": shares, "cost": value + fee, "date": day, "peak": p, "entry": p}
             pending_buy = []
 
         # 2. End of day: trailing stops.
@@ -230,6 +232,11 @@ def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
                     cand = cand[~cand["symbol"].isin(pos)]
                     cand = cand.head(free)
                     pending_buy = list(zip(cand["symbol"], cand["atr14"] / cand["close"]))
+            if log is not None:
+                held = {s: (q["entry"], last_close.at[day, s], g["score"].get(s, np.nan), q["shares"])
+                        for s, q in pos.items()}
+                log.append({"date": day, "cash": cash, "pos": held, "sell": dict(pending_sell),
+                            "buy": [s for s, _ in pending_buy]})
 
         equity[day] = cash + sum(q["shares"] * last_close.at[day, s] for s, q in pos.items()
                                  if not pd.isna(last_close.at[day, s]))
@@ -300,12 +307,15 @@ def run(market: str, events_snaps=None) -> dict:
         if isinstance(kw.get("slots"), float):
             kw = kw | {"slots": int(SLOTS[market] * kw["slots"])}
         rules = replace(Rules(slots=SLOTS[market]), **kw)
-        eq, tr = simulate(market, scores, regime, px, rules, cap, start)
+        lg = [] if name == "Current rules" else None
+        eq, tr = simulate(market, scores, regime, px, rules, cap, start, lg)
         results[name] = (eq, tr)
+        if lg is not None:
+            log = lg
     eq0 = results["Current rules"][0]
     b = bench["close"].reindex(eq0.index).ffill()
     results["Hold the index"] = (cap * b / b.iloc[0], None)
-    return {"results": results, "regime": regime}
+    return {"results": results, "regime": regime, "log": log, "scores": scores, "close": px["close"]}
 
 
 def to_markdown(market: str, out: dict) -> str:

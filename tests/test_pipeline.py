@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from stockguide import alerts, backtest, dashboard, fundamentals, outlook, report, storage
+from stockguide import alerts, backtest, dashboard, fundamentals, outlook, report, storage, track
 
 
 def walk(rng, days, start=100.0, drift=0.0003, vol=0.02):
@@ -26,7 +26,7 @@ def walk(rng, days, start=100.0, drift=0.0003, vol=0.02):
 def data_dir(tmp_path, monkeypatch):
     for mod in (storage, report, fundamentals, backtest, alerts, outlook, dashboard):
         monkeypatch.setattr(mod, "DATA_DIR", tmp_path / "data")
-    for mod in (report, alerts, dashboard):
+    for mod in (report, alerts, dashboard, track):
         monkeypatch.setattr(mod, "REPORTS_DIR", tmp_path / "reports")
     return tmp_path
 
@@ -51,6 +51,7 @@ def test_analyze_and_portfolio(data_dir, market, bench):
     assert (data_dir / "reports" / f"alerts_state_{market}.json").exists()
     dash = json.loads((data_dir / "reports" / f"dashboard_{market}.json").read_text())
     assert dash["market"] == market and dash["index_chart"]["close"] and dash["backtest"]["rules"]
+    assert dash["replay"]["frames"] and dash["track"]["start"] == dash["date"] and "scorecard" in dash
     site = dashboard.build(data_dir / "site")
     assert (site / "index.html").exists() and (site / f"dashboard_{market}.json").exists()
     ol = json.loads((site / f"outlook_{market}.json").read_text())
