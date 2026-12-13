@@ -452,8 +452,8 @@ def to_markdown(market: str, out: dict) -> str:
                      f"{pct(stats(eq[eq.index > TUNED_UNTIL]).get('cagr'))} |")
         L += ["", "Selling everything on a shock cuts the worst drop but misses rebounds, so it "
               "earns less; keeping mining, power and food stocks (which fell least in past "
-              "shocks) recovers most of the gap. The app's setting is SHOCK_MODE in "
-              "stockguide/config.py."]
+              "shocks) recovers most of the gap. The app follows that last one (SHOCK_MODE in "
+              "stockguide/config.py)."]
 
     fund = [n for n in res if n in FUNDAMENTAL_VARIANTS]
     if fund:

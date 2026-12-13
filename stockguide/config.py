@@ -25,7 +25,7 @@ MIN_DAILY_VALUE = {"ph": 5_000_000, "us": 5_000_000}
 
 # What the PSE buy list does when an outside shock is on (stockguide/macro.py):
 #   "warn"            show the warning only; the lists stay as they are
-#   "keep_defensive"  sell everything except mining, power and food stocks; buy only those
+#   "keep_defensive"  sell everything except mining, power and food stocks; buy only those (chosen)
 #   "sell_all"        sell everything; buy nothing until the shock clears
-SHOCK_MODE = "warn"
+SHOCK_MODE = "keep_defensive"
 DEFENSIVE = ("Mining", "Electricity", "Food")   # PSE subsectors that fell least in past shocks

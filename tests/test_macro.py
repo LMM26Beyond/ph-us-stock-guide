@@ -46,3 +46,18 @@ def test_candle_rules():
     assert f["r1"].iloc[30] and f["r1"].sum() == 1
     assert f["r2"].iloc[35]
     assert not candle_rules.flags(df, pd.Series(1, index=d))["r2"].any()   # not in an uptrend
+
+
+def test_adjust_buys_keeps_defensives_during_a_shock(monkeypatch):
+    from stockguide import config
+    cand = pd.DataFrame({"symbol": ["BANK", "MINE", "FOOD"]})
+    monkeypatch.setattr(macro, "rule1_today", lambda m, s: {"FOOD"})
+    monkeypatch.setattr(macro, "defensive", lambda m: {"MINE", "FOOD"})
+    monkeypatch.setattr(macro, "status", lambda m: {"shock": True})
+    monkeypatch.setattr(config, "SHOCK_MODE", "keep_defensive")
+    assert macro.adjust_buys("ph", cand)["symbol"].tolist() == ["MINE"]
+    monkeypatch.setattr(config, "SHOCK_MODE", "sell_all")
+    assert macro.adjust_buys("ph", cand).empty
+    monkeypatch.setattr(macro, "status", lambda m: {"shock": False})
+    assert macro.adjust_buys("ph", cand)["symbol"].tolist() == ["BANK", "MINE"]
+    assert macro.adjust_buys("us", cand)["symbol"].tolist() == ["BANK", "MINE", "FOOD"]

@@ -3,7 +3,7 @@ import json
 import pandas as pd
 import pytest
 
-from stockguide import alerts
+from stockguide import alerts, macro
 
 
 def frame(scores: dict) -> pd.DataFrame:
@@ -16,6 +16,7 @@ def frame(scores: dict) -> pd.DataFrame:
 def dirs(tmp_path, monkeypatch):
     monkeypatch.setattr(alerts, "DATA_DIR", tmp_path / "data")
     monkeypatch.setattr(alerts, "REPORTS_DIR", tmp_path / "reports")
+    monkeypatch.setattr(macro, "status", lambda market: None)   # no outside shock in these tests
     (tmp_path / "data").mkdir()
     return tmp_path
 
