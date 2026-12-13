@@ -1,0 +1,36 @@
+import pandas as pd
+
+from stockguide import disclosures
+from stockguide.sources.pse_disclosures import parse
+
+ROW = ('<tr><td><a href="/companyInformation/form.do?cmpy_id=125">Philippine National Bank</a></td>'
+       '<td><a href="#viewer" onclick="openPopup(\'ab12cd\');return false;">Declaration of Cash Dividends</a></td>'
+       '<td class="alignC">6-1</td><td class="alignC">Nov 05, 2026 04:15 PM</td>'
+       '<td class="alignC">C07872-2026</td></tr>')
+
+
+def test_parse_row():
+    df = parse(ROW * 2)
+    assert len(df) == 2
+    r = df.iloc[0]
+    assert r.cmpy_id == 125 and r.template == "Declaration of Cash Dividends"
+    assert r.time == pd.Timestamp("2026-11-05 16:15") and r.edge_id == "ab12cd"
+
+
+def test_kinds():
+    assert disclosures.kind("Tender Offer Report") == "tender_offer"
+    assert disclosures.kind("Share Buy-Back Transactions") == "buyback"
+    assert disclosures.kind("Quarterly Report") == "quarterly_report"
+    assert disclosures.kind("Something new") == "other"
+
+
+def test_load_maps_symbol_and_late_filings(tmp_path, monkeypatch):
+    monkeypatch.setattr(disclosures, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(disclosures, "FILE", tmp_path / "ph" / "disclosures.csv")
+    (tmp_path / "ph").mkdir()
+    pd.DataFrame({"cmpy_id": [125], "symbol": ["PNB"]}).to_csv(tmp_path / "ph" / "universe.csv", index=False)
+    parse(ROW).to_csv(disclosures.FILE, index=False)
+    df = disclosures.load()
+    assert df.iloc[0].symbol == "PNB" and df.iloc[0].kind == "cash_dividend"
+    assert df.iloc[0].day == pd.Timestamp("2026-11-06")  # filed after the close
+    assert disclosures.recent(30)["PNB"][0]["label"] == "Cash dividend"

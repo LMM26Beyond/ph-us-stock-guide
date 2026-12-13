@@ -52,6 +52,11 @@ jobs:
           if [ ! -d data/macro ] && gh release download data --pattern macro.tar.gz; then
             tar -xzf macro.tar.gz && rm macro.tar.gz
           fi
+          # Company filings: two years from the Company filings workflow, until the
+          # daily candles archive carries data/ph/disclosures.csv itself.
+          if [ ! -f data/ph/disclosures.csv ] && gh release download data --pattern disclosures.tar.gz; then
+            tar -xzf disclosures.tar.gz && rm disclosures.tar.gz
+          fi
 
       - name: Download new candles
         # The first full download can take longer than one run; whatever is
@@ -62,11 +67,15 @@ jobs:
         continue-on-error: true
         run: python -m stockguide macro
 
+      - name: Company filings
+        continue-on-error: true
+        run: python -m stockguide disclosures
+
       - name: Store candles
         if: always()
         run: |
           [ -d data ] || exit 0
-          tar -czf data.tar.gz --exclude=data/ph/fundamentals --exclude=data/us/fundamentals.csv.gz --exclude=data/fundamentals.log --exclude=data/macro.log --exclude="data/alerts_*" --exclude=data/web data
+          tar -czf data.tar.gz --exclude=data/ph/fundamentals --exclude=data/us/fundamentals.csv.gz --exclude=data/fundamentals.log --exclude=data/macro.log --exclude=data/disclosures.log --exclude="data/alerts_*" --exclude=data/web data
           gh release view data >/dev/null 2>&1 || \
             gh release create data --title "Price data" \
               --notes "Daily candles used by the stock guide. Updated automatically."
