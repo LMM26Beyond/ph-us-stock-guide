@@ -43,7 +43,7 @@ LABEL = {
     "quarterly_report": "Quarterly report", "annual_report": "Annual report",
     "unusual_move": "Reply on unusual price move", "treasury_sale": "Sale of treasury shares", "reply_to_news": "Reply to a news report",
     "offering": "New shares offered", "insider": "Directors or officers bought or sold shares",
-    "insider_buy": "Directors or officers bought shares", "insider_sell": "Directors or officers sold shares",
+    "insider_buy": "Insiders bought shares", "insider_sell": "Insiders sold shares",
     "officers": "Change in directors or officers", "briefing": "Analysts' briefing",
     "results": "Press release", "material": "Material information", "halt": "Trading halt or delisting",
     "meeting": "Stockholders' meeting", "other": "Other",
@@ -147,7 +147,11 @@ def recent(days: int = 30, asof=None) -> dict:
     df = df[(df["time"] > asof - pd.Timedelta(days=days)) & (df["kind"] != "other")]
     out = {}
     for r in df.sort_values("time", ascending=False).itertuples():
-        out.setdefault(r.symbol, []).append({
-            "date": r.time.strftime("%Y-%m-%d"), "kind": r.kind,
-            "label": LABEL[r.kind], "template": r.template})
+        item = {"date": r.time.strftime("%Y-%m-%d"), "kind": r.kind,
+                "label": LABEL[r.kind], "template": r.template, "id": r.edge_id}
+        if r.kind.startswith("insider"):
+            for k in ("bought", "sold"):
+                v = getattr(r, k, None)
+                item[k] = round(float(v)) if pd.notna(v) else None
+        out.setdefault(r.symbol, []).append(item)
     return out
