@@ -16,7 +16,7 @@ LIST_SIZE = 20   # the report's buy list
 
 def buy_list(today: pd.DataFrame, market: str = "us") -> list:
     liq = today[today["liquid"]]
-    cand = macro.adjust_buys(market, backtest.candidates(liq, backtest.Rules()))
+    cand = macro.adjust_buys(market, backtest.candidates(liq, backtest.app_rules(market)))
     return cand.head(LIST_SIZE)["symbol"].tolist()
 
 

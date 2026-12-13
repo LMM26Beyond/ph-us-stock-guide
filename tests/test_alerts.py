@@ -7,7 +7,7 @@ from stockguide import alerts, macro
 
 
 def frame(scores: dict) -> pd.DataFrame:
-    rows = [dict(symbol=s, score=v, close=10.0, liquid=True, sma200=9.0, sma50=10.0, rsi14=60,
+    rows = [dict(symbol=s, score=v, close=10.0, liquid=True, sma200=9.0, sma50=9.5, hi52=11.0, rsi14=60,
                  value20=1e8, atr14=0.2) for s, v in scores.items()]
     return pd.DataFrame(rows)
 

@@ -95,6 +95,8 @@ class Rules:
     candles_only: bool = False
     hold_days: int = 10
     cash_rate: float = 0.0       # yearly interest on idle cash (money-market fund)
+    above_sma50: bool = False    # buy only stocks above their 50-day average
+    near_high: float | None = None  # buy only within this share of the 1-year high (0.8 = within 20%)
     sector_cap: int | None = None  # most stocks from one subsector
     rank: str = "score"          # "score" or "score_per_risk" (score / daily range)
 
@@ -147,7 +149,16 @@ def candidates(g: pd.DataFrame, rules: Rules) -> pd.DataFrame:
              & (g["rsi14"] <= 75) & (g["close"] <= 1.3 * g["sma50"])
              & (g["value20"] >= rules.min_value) & (g["close"] >= rules.min_price)
              & (g["atr14"] <= rules.max_atr_pct * g["close"]) & _fundamentals_ok(g, rules)
+             & ((g["close"] > g["sma50"]) if rules.above_sma50 else True)
+             & ((g["close"] >= rules.near_high * g["hi52"]) if rules.near_high and "hi52" in g else True)
              ].sort_values("score", ascending=False)
+
+
+def app_rules(market: str) -> Rules:
+    """The buy and sell rules the app's lists follow in each market."""
+    if market == "ph":   # tested on the PSE: see SHOCK_VARIANTS
+        return Rules(slots=SLOTS["ph"], above_sma50=True, near_high=0.8)
+    return Rules(slots=SLOTS[market])
 
 
 def _fundamentals_ok(g: pd.DataFrame, rules: Rules) -> pd.Series:
@@ -348,11 +359,14 @@ SHOCK_VARIANTS = {
     "Current rules + Rule 1 (skip strong-close buys)": {"rule1_skip": True},
     "Current rules + shock rule (sell everything)": {"shock_rule": True},
     "Current rules + Rule 1 + shock rule, keep mining/power/food": {"rule1_skip": True, "shock_rule": True, "keep": True},
-    "Same, with idle cash in a money-market fund at 4% a year": {"rule1_skip": True, "shock_rule": True, "keep": True,
-                                                                 "cash_rate": 0.04},
+    "Same + buy only above the 50-day average and within 20% of the 1-year high":
+        {"rule1_skip": True, "shock_rule": True, "keep": True, "above_sma50": True, "near_high": 0.8},
+    "Same, with idle cash in a money-market fund at 4% a year":
+        {"rule1_skip": True, "shock_rule": True, "keep": True, "above_sma50": True, "near_high": 0.8,
+         "cash_rate": 0.04},
 }
 # The strategy the app follows in each market (falls back to "Current rules").
-APP_STRATEGY = {"ph": "Current rules + Rule 1 + shock rule, keep mining/power/food"}
+APP_STRATEGY = {"ph": "Same + buy only above the 50-day average and within 20% of the 1-year high"}
 # Tried in the US only, where SEC filings give the figures known on each past date.
 FUNDAMENTAL_VARIANTS = {
     "Current rules + only profitable companies": {"profitable": True},

@@ -45,3 +45,13 @@ def test_fundamentals_filters():
     assert ok(profitable=True) == [True, False, False, True]
     assert ok(min_roe=0.15) == [True, True, True, False]
     assert ok(max_pe=25) == [True, False, False, False]   # P/E 20 passes, 50 does not
+
+
+def test_app_rules_trend_filters():
+    import pandas as pd
+    from stockguide import backtest
+    g = pd.DataFrame([dict(symbol=s, close=10.0, liquid=True, score=80, rsi14=60, value20=1e8, sma200=8.0,
+                           sma50=sma50, hi52=hi52, atr14=0.2) for s, sma50, hi52 in
+                      [("OK", 9.5, 11.0), ("BELOW50", 10.5, 11.0), ("FAR", 9.5, 13.0)]])
+    assert backtest.candidates(g, backtest.app_rules("ph"))["symbol"].tolist() == ["OK"]
+    assert len(backtest.candidates(g, backtest.app_rules("us"))) == 3

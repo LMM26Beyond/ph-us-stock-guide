@@ -40,7 +40,7 @@ def analyze(market: str) -> None:
     today["name"] = today["symbol"].map(names(market)).fillna("")
     today = fundamentals.latest(market, today)
     cols = ["symbol", "name", "date", "close", "score", "trend", "momentum", "macd", "rsi", "candles",
-            "rsi14", "ret3m", "ret12m", "sma50", "sma200", "atr14", "value20", "liquid", "patterns",
+            "rsi14", "ret3m", "ret12m", "sma50", "sma200", "atr14", "value20", "hi52", "liquid", "patterns",
             *fundamentals.MEASURES]
     today[cols].sort_values("score", ascending=False).to_csv(
         DATA_DIR / market / "scores.csv", index=False, float_format="%.4g")
@@ -62,7 +62,7 @@ def analyze(market: str) -> None:
 def buy_and_avoid(today: pd.DataFrame, market: str = "us"):
     """The report's buy list (top 20 candidates) and avoid list (20 weakest liquid stocks)."""
     liq = today[today["liquid"]]
-    buys = macro.adjust_buys(market, backtest.candidates(liq, backtest.Rules())).head(20)
+    buys = macro.adjust_buys(market, backtest.candidates(liq, backtest.app_rules(market))).head(20)
     return buys, liq[liq["score"] <= 25].sort_values("score").head(20)
 
 
@@ -134,12 +134,13 @@ def market_report(market, bench, today, stats, val) -> str:
         L += ["PSEi before the first recorded real value is rebuilt from the AETF "
               "PSEi-tracker ETF, scaled to index points.", ""]
 
-    rules = backtest.Rules()
+    rules = backtest.app_rules(market)
     buys, avoid = buy_and_avoid(today, market)
     L += ["## Buy candidates", "",
           f"Liquid stocks with a score of {rules.min_score:.0f} or more, above their 200-day "
           "average, not overextended (RSI ≤ 75, at most 30% above the 50-day average) and not "
-          f"too erratic (average daily range at most {100 * rules.max_atr_pct:.0f}% of the price). "
+          f"too erratic (average daily range at most {100 * rules.max_atr_pct:.0f}% of the price)"
+          + (", above the 50-day average and within 20% of the 1-year high. " if rules.above_sma50 else ". ") +
           f"Hold while the score stays at {rules.sell_below:.0f} or more; sell when it drops "
           f"below at a month-end. These are the rules tested in [the back-test](backtest_{market}.md).", ""]
     if state == "Downtrend":
@@ -274,7 +275,7 @@ def buy_plan(market: str, cash: float, held_value: float, held: set) -> list:
     if free <= 0 or not sc_path.exists():
         return L + ["Nothing to buy: all parts are used, or there are no scores yet (run analyze)."]
     sc = pd.read_csv(sc_path)
-    cand = backtest.candidates(sc[sc["liquid"]], backtest.Rules())
+    cand = backtest.candidates(sc[sc["liquid"]], backtest.app_rules(market))
     cand = cand[~cand["symbol"].isin(held)]
     costs = backtest.COSTS[market]
     rows, left = [], cash
