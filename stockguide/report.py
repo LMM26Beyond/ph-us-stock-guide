@@ -4,7 +4,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from . import alerts, analysis, backtest, dashboard, fundamentals, outlook, patterns, score, storage, study
+from . import alerts, analysis, backtest, dashboard, fundamentals, macro, outlook, patterns, score, storage, study
 from .config import BENCHMARK, DATA_DIR, REPORTS_DIR
 
 LABEL = {"ph": "Philippines (PSE)", "us": "United States"}
@@ -54,15 +54,15 @@ def analyze(market: str) -> None:
     (REPORTS_DIR / f"backtest_{market}.md").write_text(backtest.to_markdown(market, bt))
     ol = outlook.write(market, events, bench, today)
     (REPORTS_DIR / f"outlook_{market}.md").write_text(outlook.to_markdown(market, ol))
-    buys, avoid = buy_and_avoid(today)
+    buys, avoid = buy_and_avoid(today, market)
     dashboard.write(market, bench, today, reg, buys, avoid, bt, new_alerts)
     print(f"  wrote reports/{market}.md, signals_{market}.md, backtest_{market}.md and outlook_{market}.md")
 
 
-def buy_and_avoid(today: pd.DataFrame):
+def buy_and_avoid(today: pd.DataFrame, market: str = "us"):
     """The report's buy list (top 20 candidates) and avoid list (20 weakest liquid stocks)."""
     liq = today[today["liquid"]]
-    buys = backtest.candidates(liq, backtest.Rules()).head(20)
+    buys = macro.adjust_buys(market, backtest.candidates(liq, backtest.Rules())).head(20)
     return buys, liq[liq["score"] <= 25].sort_values("score").head(20)
 
 
@@ -82,6 +82,31 @@ def regime(bench: pd.DataFrame, today: pd.DataFrame):
         state = "Mixed"
         advice = "No clear direction."
     return state, advice, breadth
+
+
+def shock_section(market: str) -> list:
+    """Outside shocks (macro.py) and candle Rule 1, for the PSE buy list."""
+    from .config import SHOCK_MODE
+    st = macro.status(market)
+    if st is None:
+        return []
+    L = ["### Outside shocks", ""]
+    if st["shock"]:
+        L += [f"**Shock rule ON since {st['since']}.** " + st["advice"], ""]
+        L += [{"warn": "Setting: warning only. In the back-test, selling everything on a shock cut the "
+                       "worst drop from about −46% to −27% but also cut the yearly return, because it "
+                       "missed rebounds. The list below is not cut back.",
+               "keep_defensive": "Setting: sell everything except mining, power and food stocks; the "
+                                 "list below shows only those.",
+               "sell_all": "Setting: sell everything and buy nothing until the shock clears."}[SHOCK_MODE], ""]
+    else:
+        L += ["No outside shock: oil, the peso, the US fear index (VIX) and US rates are all calm"
+              + (f" (last shock cleared {st['since']})." if st["last_event"] == "buy" else "."), ""]
+    for kind, rows in st["news"].items():
+        L += [f"News warning ({kind}): " + " · ".join(r["title"] for r in rows[:3]), ""]
+    L += ["Stocks that closed at the day's high on a wide range (candle Rule 1) are left off "
+          "the list today: they fell within 10 days about 60% of the time.", ""]
+    return L
 
 
 def market_report(market, bench, today, stats, val) -> str:
@@ -110,7 +135,7 @@ def market_report(market, bench, today, stats, val) -> str:
               "PSEi-tracker ETF, scaled to index points.", ""]
 
     rules = backtest.Rules()
-    buys, avoid = buy_and_avoid(today)
+    buys, avoid = buy_and_avoid(today, market)
     L += ["## Buy candidates", "",
           f"Liquid stocks with a score of {rules.min_score:.0f} or more, above their 200-day "
           "average, not overextended (RSI ≤ 75, at most 30% above the 50-day average) and not "
@@ -121,6 +146,7 @@ def market_report(market, bench, today, stats, val) -> str:
         L += ["**The market is in a downtrend.** In the back-test, buying anyway did better than "
               "waiting (waiting missed the rebounds), but expect bigger swings: consider "
               "smaller amounts.", ""]
+    L += shock_section(market)
     L += table(buys, cur) if len(buys) else ["None today.", ""]
     example = 100_000 if market == "ph" else 10_000
     L += ["**How much to buy.** Split the money you set aside for "

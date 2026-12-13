@@ -40,6 +40,7 @@ PESO_RISE, PESO_DAYS = 0.03, 60        # USD/PHP up 3%+ in 60 days, near its 1-y
 VIX_LEVEL = 30                         # US fear index at 30 or more
 RATE_RISE, RATE_DAYS = 1.0, 120        # US 10-year yield up 1 point+ in 120 days
 CLEAR_DAYS = 10                        # quiet days before buying again
+CONFIRM_MA = 50                        # PSEi below this moving average confirms the shock
 
 GAUGE_LABEL = {
     "oil": "Oil spike (Brent up 25%+ in 2 months)",
@@ -199,7 +200,7 @@ def gauges(days: pd.DatetimeIndex | None = None) -> pd.DataFrame:
 
 
 def shock_state(index: pd.DataFrame, gauge: pd.DataFrame | None = None, confirm: bool = True,
-                clear_days: int = CLEAR_DAYS) -> pd.DataFrame:
+                clear_days: int = CLEAR_DAYS, confirm_ma: int = CONFIRM_MA) -> pd.DataFrame:
     """Day by day: is the sell-everything rule on?
 
     index: the PSEi (needs 'close'). Returns columns cause (any gauge on),
@@ -208,8 +209,8 @@ def shock_state(index: pd.DataFrame, gauge: pd.DataFrame | None = None, confirm:
     days = index.index
     g = gauges(days) if gauge is None else gauge.reindex(days).fillna(False).astype(bool)
     cause = g.any(axis=1)
-    sma50 = index["close"].rolling(50, min_periods=40).mean()
-    weak = index["close"] < sma50
+    ma = index["close"].rolling(confirm_ma, min_periods=int(confirm_ma * 0.8)).mean()
+    weak = index["close"] < ma
     quiet = (~cause).astype(int).groupby(cause.cumsum()).cumsum()   # days since a gauge last fired
     on, state, events = [], False, []
     for d in days:
@@ -249,10 +250,26 @@ def episodes(state: pd.DataFrame, index: pd.DataFrame) -> pd.DataFrame:
 
 def today(index: pd.DataFrame) -> dict:
     """What the rule says now, for the app and the report."""
+    from .config import SHOCK_MODE
     st = shock_state(index)
     last = st.iloc[-1]
     since = st.index[st["event"] != ""]
     alerts = news_alerts()
+    fired = st.index[st["cause"]]
+    calm = int((st.index > fired[-1]).sum()) if len(fired) else None
+    if last["shock"]:
+        why = ("; ".join(GAUGE_LABEL[c] for c in last["causes"].split(", ") if c) + "." if last["causes"] else
+               f"The gauges have been calm for {calm} trading day{'s' if calm != 1 else ''}; the rule "
+               f"clears after {CLEAR_DAYS} calm days with the PSEi back above its 50-day average.")
+        advice = {"warn": "Warning: in past shocks most stocks fell. The tested setting keeps "
+                          "following the lists (selling everything earned less), but expect bigger swings.",
+                  "keep_defensive": "Sell everything except mining, power and food stocks, and wait.",
+                  "sell_all": "Sell everything and wait for the shock to clear."}[SHOCK_MODE] + " " + why
+    elif alerts:
+        advice = ("Headlines warn of an outside shock; the market gauges don't confirm it yet. "
+                  "Hold, but be careful adding.")
+    else:
+        advice = "No outside shock: follow the buy and sell lists."
     return {
         "date": f"{st.index[-1]:%Y-%m-%d}",
         "shock": bool(last["shock"]),
@@ -261,9 +278,61 @@ def today(index: pd.DataFrame) -> dict:
         "last_event": st.loc[since[-1], "event"] if len(since) else None,
         "news": {k: v.assign(date=v["date"].dt.strftime("%Y-%m-%d")).to_dict("records")
                  for k, v in alerts.items()},
-        "advice": ("Sell everything and wait: an outside shock is under way."
-                   if last["shock"] else
-                   "Headlines warn of an outside shock; the market gauges don't confirm it yet. "
-                   "Hold, but don't add." if alerts else
-                   "No outside shock: follow the buy and sell lists."),
+        "advice": advice,
+        "mode": SHOCK_MODE,
+        "calm_days": calm,
     }
+
+
+# ---- The PSE buy list under the rule --------------------------------------------
+
+def defensive(market: str) -> set:
+    from .config import DEFENSIVE
+    p = DATA_DIR / market / "universe.csv"
+    if market != "ph" or not p.exists():
+        return set()
+    u = pd.read_csv(p, dtype=str, keep_default_na=False)
+    return set(u.loc[u["subsector"].str.contains("|".join(DEFENSIVE)), "symbol"])
+
+
+_status = {}
+
+
+def status(market: str) -> dict | None:
+    """Today's shock state for the PSE (None for other markets or without gauge data)."""
+    if market != "ph":
+        return None
+    if market not in _status:
+        idx = storage.load("ph", "PSEI", "indexes")
+        ok = len(idx) > 60 and any(storage.path_for("macro", n, "series").exists() for n in SERIES)
+        _status[market] = today(idx) if ok else None
+    return _status[market]
+
+
+def rule1_today(market: str, symbols) -> set:
+    """Stocks showing candle Rule 1 (strong close, often a fall next) on their latest day."""
+    from . import candle_rules
+    if market != "ph":
+        return set()
+    trend = candle_rules.index_trend(storage.load("ph", "PSEI", "indexes"))
+    out = set()
+    for s in symbols:
+        f = candle_rules.flags(storage.load("ph", s), trend)
+        if len(f) and bool(f["r1"].iloc[-1]):
+            out.add(s)
+    return out
+
+
+def adjust_buys(market: str, cand: pd.DataFrame) -> pd.DataFrame:
+    """Apply Rule 1 (skip today's strong-close stocks) and the shock mode to buy candidates."""
+    from .config import SHOCK_MODE
+    if market != "ph" or cand.empty:
+        return cand
+    cand = cand[~cand["symbol"].isin(rule1_today(market, cand["symbol"].head(40)))]
+    st = status(market)
+    if st and st["shock"]:
+        if SHOCK_MODE == "sell_all":
+            return cand.head(0)
+        if SHOCK_MODE == "keep_defensive":
+            return cand[cand["symbol"].isin(defensive(market))]
+    return cand

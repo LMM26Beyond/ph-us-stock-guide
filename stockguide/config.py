@@ -22,3 +22,10 @@ US_START_YEARS = 10
 # Stocks trading less than this on average per day (in local currency,
 # 20-day average of price x volume) are left out of buy recommendations.
 MIN_DAILY_VALUE = {"ph": 5_000_000, "us": 5_000_000}
+
+# What the PSE buy list does when an outside shock is on (stockguide/macro.py):
+#   "warn"            show the warning only; the lists stay as they are
+#   "keep_defensive"  sell everything except mining, power and food stocks; buy only those
+#   "sell_all"        sell everything; buy nothing until the shock clears
+SHOCK_MODE = "warn"
+DEFENSIVE = ("Mining", "Electricity", "Food")   # PSE subsectors that fell least in past shocks

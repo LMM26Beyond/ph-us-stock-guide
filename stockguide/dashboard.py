@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import backtest, storage
+from . import backtest, macro, storage
 from .config import BENCHMARK, DATA_DIR, REPORTS_DIR, ROOT
 
 WEB = Path(__file__).with_name("web")   # the page, app manifest and icons
@@ -64,6 +64,7 @@ def write(market: str, bench: pd.DataFrame, today: pd.DataFrame, regime: tuple, 
                      "rules_stats": {k: _num(v) for k, v in backtest.stats(rules).items()},
                      "index_stats": {k: _num(v) for k, v in backtest.stats(index).items()}},
         "alerts": alerts,
+        "shock": macro.status(market),
     }
     REPORTS_DIR.mkdir(exist_ok=True)
     (REPORTS_DIR / f"dashboard_{market}.json").write_text(json.dumps(data, separators=(",", ":")))
