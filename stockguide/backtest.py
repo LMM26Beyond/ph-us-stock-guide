@@ -94,6 +94,9 @@ class Rules:
     rule1_skip: bool = False
     candles_only: bool = False
     hold_days: int = 10
+    cash_rate: float = 0.0       # yearly interest on idle cash (money-market fund)
+    sector_cap: int | None = None  # most stocks from one subsector
+    rank: str = "score"          # "score" or "score_per_risk" (score / daily range)
 
 
 def monthly_scores(snaps: pd.DataFrame, bench: pd.DataFrame) -> pd.DataFrame:
@@ -163,7 +166,7 @@ def _fundamentals_ok(g: pd.DataFrame, rules: Rules) -> pd.Series:
 
 def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
              rules: Rules, capital: float, start=None, shock: pd.Series | None = None,
-             candles: dict | None = None, shock_keep=()) -> tuple[pd.Series, pd.DataFrame]:
+             candles: dict | None = None, shock_keep=(), sectors: dict | None = None) -> tuple[pd.Series, pd.DataFrame]:
     """shock: True on days the sell-everything rule is on (macro.shock_state).
     candles: candle_rules.panels(), needed for rule1_skip and candles_only.
     shock_keep: symbols kept (and still bought) while the shock rule is on."""
@@ -196,13 +199,28 @@ def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
             return []
         cand = candidates(g.reset_index(), rules)
         cand = cand[~cand["symbol"].isin(pos)]
+        if rules.rank == "score_per_risk":
+            cand = cand.assign(_r=cand["score"] / (cand["atr14"] / cand["close"])).sort_values("_r", ascending=False)
+        if rules.sector_cap and sectors:
+            held = [sectors.get(x) for x in pos if x not in pending_sell]
+            keep = []
+            for x in cand["symbol"]:
+                sec = sectors.get(x)
+                if sec is None or held.count(sec) < rules.sector_cap:
+                    keep.append(x)
+                    held.append(sec)
+            cand = cand[cand["symbol"].isin(keep)]
         if rules.rule1_skip:
             cand = cand[~cand["symbol"].map(lambda s: flagged(r1, day, s)).astype(bool)]
         cand = cand.head(free)
         return list(zip(cand["symbol"], cand["atr14"] / cand["close"]))
 
+    prev_day = None
     for day in days:
         n_day += 1
+        if rules.cash_rate and prev_day is not None:
+            cash *= (1 + rules.cash_rate) ** ((day - prev_day).days / 365)
+        prev_day = day
         # 1. Orders from yesterday fill at today's open (if the stock trades today).
         for sym, why in list(pending_sell.items()):
             p = opens.at[day, sym] if sym in opens else np.nan
@@ -330,6 +348,8 @@ SHOCK_VARIANTS = {
     "Current rules + Rule 1 (skip strong-close buys)": {"rule1_skip": True},
     "Current rules + shock rule (sell everything)": {"shock_rule": True},
     "Current rules + Rule 1 + shock rule, keep mining/power/food": {"rule1_skip": True, "shock_rule": True, "keep": True},
+    "Same, with idle cash in a money-market fund at 4% a year": {"rule1_skip": True, "shock_rule": True, "keep": True,
+                                                                 "cash_rate": 0.04},
 }
 # Tried in the US only, where SEC filings give the figures known on each past date.
 FUNDAMENTAL_VARIANTS = {

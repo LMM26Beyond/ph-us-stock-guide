@@ -263,8 +263,10 @@ def today(index: pd.DataFrame) -> dict:
                f"clears after {CLEAR_DAYS} calm days with the PSEi back above its 50-day average.")
         advice = {"warn": "Warning: in past shocks most stocks fell. The tested setting keeps "
                           "following the lists (selling everything earned less), but expect bigger swings.",
-                  "keep_defensive": "Sell everything except mining, power and food stocks, and wait.",
-                  "sell_all": "Sell everything and wait for the shock to clear."}[SHOCK_MODE] + " " + why
+                  "keep_defensive": "Sell everything except mining, power and food stocks, and park the "
+                                    "cash in a money-market fund or T-bills while you wait.",
+                  "sell_all": "Sell everything and park the cash in a money-market fund or T-bills "
+                              "until the shock clears."}[SHOCK_MODE] + " " + why
     elif alerts:
         advice = ("Headlines warn of an outside shock; the market gauges don't confirm it yet. "
                   "Hold, but be careful adding.")
