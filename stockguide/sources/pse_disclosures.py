@@ -55,3 +55,28 @@ def search(start, end, pause: float = 0.3) -> pd.DataFrame:
         page += 1
         time.sleep(pause)
     return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=COLS)
+
+
+TRADE = re.compile(r"([A-Z][a-z]{2} \d{1,2}, \d{4})\s+([\d,]+)\s+(A|D)\s+([\d,]*\.?\d+)")
+
+
+def document_text(edge_id: str) -> str:
+    """Plain text of one filing (the form shown in the PSE Edge viewer)."""
+    viewer = request("GET", f"{BASE}/openDiscViewer.do", params={"edge_no": edge_id}).text
+    m = re.search(r"downloadHtml\.do\?file_id=(\d+)", viewer)
+    if not m:
+        return ""
+    body = request("GET", f"{BASE}/downloadHtml.do", params={"file_id": m.group(1)}).text
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body, flags=re.S | re.I)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    return re.sub(r"\s+", " ", text)
+
+
+def insider_trades(text: str) -> pd.DataFrame:
+    """Rows of a 'Change in Shareholdings of Directors and Principal Officers' form:
+    date, shares, side (A = acquired, D = disposed), price."""
+    rows = [{"date": pd.to_datetime(d, format="%b %d, %Y", errors="coerce"),
+             "shares": float(n.replace(",", "")), "side": side,
+             "price": float(p.replace(",", ""))}
+            for d, n, side, p in TRADE.findall(text)]
+    return pd.DataFrame(rows, columns=["date", "shares", "side", "price"])

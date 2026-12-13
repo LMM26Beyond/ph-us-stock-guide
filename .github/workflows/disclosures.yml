@@ -21,7 +21,7 @@ concurrency:
 jobs:
   disclosures:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -34,6 +34,12 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Restore earlier filings
+        run: |
+          if gh release download data --pattern disclosures.tar.gz; then
+            tar -xzf disclosures.tar.gz && rm disclosures.tar.gz
+          fi
+
       - name: Download two years of filings
         run: |
           mkdir -p data
@@ -43,5 +49,5 @@ jobs:
       - name: Store
         if: always()
         run: |
-          tar -czf disclosures.tar.gz data/disclosures.log $(ls data/ph/disclosures.csv 2>/dev/null)
+          tar -czf disclosures.tar.gz data/disclosures.log $(ls data/ph/disclosures.csv data/ph/insider.csv 2>/dev/null)
           gh release upload data disclosures.tar.gz --clobber

@@ -34,3 +34,11 @@ def test_load_maps_symbol_and_late_filings(tmp_path, monkeypatch):
     assert df.iloc[0].symbol == "PNB" and df.iloc[0].kind == "cash_dividend"
     assert df.iloc[0].day == pd.Timestamp("2026-11-06")  # filed after the close
     assert disclosures.recent(30)["PNB"][0]["label"] == "Cash dividend"
+
+
+def test_insider_trades_parse():
+    from stockguide.sources.pse_disclosures import insider_trades
+    t = ("Price per Share Common Shares Dec 7, 2026 2,930,000 A 0.2400 I Held indirectly "
+         "Common Shares Dec 10, 2026 100,000 D 0.2410 I Held")
+    tr = insider_trades(t)
+    assert list(tr["side"]) == ["A", "D"] and tr["shares"].iloc[0] == 2_930_000

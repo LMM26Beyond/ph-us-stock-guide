@@ -3,6 +3,7 @@
 PSE Edge keeps about two years of filings, so the daily update adds the new
 ones to data/ph/disclosures.csv and the file grows from there.
 """
+import time
 from datetime import date, timedelta
 
 import pandas as pd
@@ -11,11 +12,14 @@ from .config import DATA_DIR
 from .sources import pse_disclosures
 
 FILE = DATA_DIR / "ph" / "disclosures.csv"
+INSIDER_FILE = DATA_DIR / "ph" / "insider.csv"
+INSIDER_COLS = ["edge_id", "bought", "sold", "trades"]
 START_DAYS = 760
 
 # kind -> words in the PSE Edge template name (lower case); first match wins
 KINDS = [
     ("tender_offer", ("tender offer",)),
+    ("treasury_sale", ("sale of treasury",)),
     ("buyback", ("buy-back", "buyback", "buy back")),
     ("stock_dividend", ("stock dividend", "property dividend")),
     ("cash_dividend", ("cash dividend",)),
@@ -25,7 +29,7 @@ KINDS = [
     ("unusual_move", ("unusual price", "unusual trading")),
     ("reply_to_news", ("clarification of news", "reply to exchange", "reply to inquiry", "news report")),
     ("offering", ("rights offer", "follow-on", "private placement", "issuance of shares", "offering")),
-    ("insider", ("beneficial ownership", "23-b", "changes in shareholdings")),
+    ("insider", ("beneficial ownership", "23-b", "shareholdings of directors")),
     ("officers", ("change in directors", "officers", "resignation", "appointment")),
     ("briefing", ("analysts' briefing", "analyst briefing", "investors' briefing")),
     ("results", ("press release",)),
@@ -37,8 +41,9 @@ LABEL = {
     "tender_offer": "Tender offer", "buyback": "Share buy-back", "stock_dividend": "Stock dividend",
     "cash_dividend": "Cash dividend", "acquisition": "Buying or selling a company",
     "quarterly_report": "Quarterly report", "annual_report": "Annual report",
-    "unusual_move": "Reply on unusual price move", "reply_to_news": "Reply to a news report",
-    "offering": "New shares offered", "insider": "Insider or big holder change",
+    "unusual_move": "Reply on unusual price move", "treasury_sale": "Sale of treasury shares", "reply_to_news": "Reply to a news report",
+    "offering": "New shares offered", "insider": "Directors or officers bought or sold shares",
+    "insider_buy": "Directors or officers bought shares", "insider_sell": "Directors or officers sold shares",
     "officers": "Change in directors or officers", "briefing": "Analysts' briefing",
     "results": "Press release", "material": "Material information", "halt": "Trading halt or delisting",
     "meeting": "Stockholders' meeting", "other": "Other",
@@ -75,7 +80,37 @@ def update(today: date | None = None) -> int:
     new.to_csv(FILE, index=False)
     added = len(new) - len(old)
     print(f"disclosures: {added} new, {len(new)} in all")
+    update_insider(new)
     return added
+
+
+def is_insider_form(template) -> bool:
+    return str(template).startswith("Change in Shareholdings of Directors")
+
+
+def update_insider(filings: pd.DataFrame, max_minutes: float = 45, pause: float = 0.2) -> int:
+    """Read the directors' and officers' share trades (pesos bought and sold) from
+    each new 'Change in Shareholdings' filing into data/ph/insider.csv."""
+    done = pd.read_csv(INSIDER_FILE) if INSIDER_FILE.exists() else pd.DataFrame(columns=INSIDER_COLS)
+    todo = filings[filings["template"].map(is_insider_form) & ~filings["edge_id"].isin(done["edge_id"])]
+    rows, t0 = [], time.time()
+    for eid in todo.sort_values("time", ascending=False)["edge_id"]:
+        if time.time() - t0 > max_minutes * 60:
+            print("insider trades: time is up; the next run carries on", flush=True)
+            break
+        try:
+            tr = pse_disclosures.insider_trades(pse_disclosures.document_text(eid))
+        except Exception as ex:
+            print(f"insider trades {eid}: failed ({ex})", flush=True)
+            continue
+        val = tr["shares"] * tr["price"]
+        rows.append({"edge_id": eid, "bought": val[tr["side"] == "A"].sum(),
+                     "sold": val[tr["side"] == "D"].sum(), "trades": len(tr)})
+        time.sleep(pause)
+    out = pd.concat([done, pd.DataFrame(rows, columns=INSIDER_COLS)], ignore_index=True)
+    out.to_csv(INSIDER_FILE, index=False)
+    print(f"insider trades: {len(rows)} filings read, {len(out)} in all", flush=True)
+    return len(rows)
 
 
 def load_raw() -> pd.DataFrame:
@@ -90,8 +125,14 @@ def load() -> pd.DataFrame:
     if df.empty:
         return df.assign(symbol=[], kind=[], day=[])
     uni = pd.read_csv(DATA_DIR / "ph" / "universe.csv", usecols=["cmpy_id", "symbol"])
+    df = df[~df["template"].str.startswith("[Amend")]  # corrections of earlier filings
     df = df.merge(uni, on="cmpy_id", how="left")
     df["kind"] = df["template"].map(kind)
+    if INSIDER_FILE.exists():
+        df = df.merge(pd.read_csv(INSIDER_FILE), on="edge_id", how="left")
+        net = df["bought"].fillna(0) - df["sold"].fillna(0)
+        df.loc[(df["kind"] == "insider") & (net > 0), "kind"] = "insider_buy"
+        df.loc[(df["kind"] == "insider") & (net < 0), "kind"] = "insider_sell"
     late = df["time"].dt.hour * 60 + df["time"].dt.minute >= 15 * 60 + 30
     df["day"] = df["time"].dt.normalize() + pd.to_timedelta(late.astype(int), unit="D")
     return df.dropna(subset=["symbol"])
