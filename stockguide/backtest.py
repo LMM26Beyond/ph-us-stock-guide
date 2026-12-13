@@ -351,6 +351,8 @@ SHOCK_VARIANTS = {
     "Same, with idle cash in a money-market fund at 4% a year": {"rule1_skip": True, "shock_rule": True, "keep": True,
                                                                  "cash_rate": 0.04},
 }
+# The strategy the app follows in each market (falls back to "Current rules").
+APP_STRATEGY = {"ph": "Current rules + Rule 1 + shock rule, keep mining/power/food"}
 # Tried in the US only, where SEC filings give the figures known on each past date.
 FUNDAMENTAL_VARIANTS = {
     "Current rules + only profitable companies": {"profitable": True},

@@ -61,3 +61,14 @@ def test_adjust_buys_keeps_defensives_during_a_shock(monkeypatch):
     monkeypatch.setattr(macro, "status", lambda m: {"shock": False})
     assert macro.adjust_buys("ph", cand)["symbol"].tolist() == ["BANK", "MINE"]
     assert macro.adjust_buys("us", cand)["symbol"].tolist() == ["BANK", "MINE", "FOOD"]
+
+
+def test_plan_blend_rebalances_each_january():
+    from stockguide import plan
+    d = pd.date_range("2020-01-03", periods=120, freq="W-FRI")
+    ph = pd.Series(1.0, index=d)                       # flat
+    us = pd.Series(np.linspace(1, 2, len(d)), index=d) # doubles
+    half = plan._blend(ph, us, 0.5)
+    assert half.iloc[0] == 1.0
+    assert 1.0 < half.iloc[-1] < plan._blend(ph, us, 1.0).iloc[-1]
+    assert plan._blend(ph, us, 0.0).iloc[-1] == 1.0

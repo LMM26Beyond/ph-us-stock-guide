@@ -11,7 +11,7 @@
 """
 import argparse
 
-from . import backtest, dashboard, fetch, macro, report
+from . import backtest, dashboard, fetch, macro, plan, report
 from .config import MARKETS, REPORTS_DIR
 
 
@@ -36,6 +36,7 @@ def main():
     if a.command in ("analyze", "all"):
         for m in markets:
             report.analyze(m)
+        plan.write()
     if a.command == "backtest":
         REPORTS_DIR.mkdir(exist_ok=True)
         for m in markets:
