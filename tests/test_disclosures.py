@@ -42,3 +42,15 @@ def test_insider_trades_parse():
          "Common Shares Dec 10, 2026 100,000 D 0.2410 I Held")
     tr = insider_trades(t)
     assert list(tr["side"]) == ["A", "D"] and tr["shares"].iloc[0] == 2_930_000
+
+
+def test_financial_numbers():
+    from stockguide.sources.pse_disclosures import financial_numbers
+    q = ("For the quarterly period ended Sep 30, 2026 Income Statement Gross Revenue 46,196 40,948 132,400 133,986 "
+         "Net Income Attributable toParent Equity Holder (3,943) 3,349 14,729 17,389 Earnings/(Loss) Per Share(Basic) 0.46 0.39 1.72 2")
+    f = financial_numbers(q)
+    assert f["revenue_cur"] == 46196 and f["net_parent_cur"] == -3943 and f["eps_prev"] == 0.39
+    a = ("year ended Dec 31, 2025 Income Statement Gross Revenue 1,016 1,127 "
+         "Net Income/(Loss) Attributable to Parent Equity Holder 448 471")
+    f = financial_numbers(a)
+    assert f["period_end"].year == 2025 and f["net_parent_prev"] == 471

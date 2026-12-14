@@ -14,6 +14,9 @@ from .sources import pse_disclosures
 FILE = DATA_DIR / "ph" / "disclosures.csv"
 INSIDER_FILE = DATA_DIR / "ph" / "insider.csv"
 INSIDER_COLS = ["edge_id", "bought", "sold", "trades"]
+REPORTS_FILE = DATA_DIR / "ph" / "fin_reports.csv"   # quarterly and annual reports with headline figures
+FIN_COLS = ["period_end", "revenue_cur", "revenue_prev", "net_income_cur", "net_income_prev",
+            "net_parent_cur", "net_parent_prev", "eps_cur", "eps_prev"]
 START_DAYS = 760
 
 # kind -> words in the PSE Edge template name (lower case); first match wins
@@ -81,7 +84,63 @@ def update(today: date | None = None) -> int:
     added = len(new) - len(old)
     print(f"disclosures: {added} new, {len(new)} in all")
     update_insider(new)
+    update_reports(today)
     return added
+
+
+def update_reports(today: date | None = None, max_minutes: float = 60, pause: float = 0.2) -> int:
+    """Quarterly (17-Q) and annual (17-A) reports with this period's and last year's
+    revenue and profit, into data/ph/fin_reports.csv."""
+    today = today or date.today()
+    old = pd.read_csv(REPORTS_FILE, parse_dates=["time", "period_end"]) if REPORTS_FILE.exists() \
+        else pd.DataFrame(columns=pse_disclosures.COLS + FIN_COLS)
+    start = (old["time"].max().date() - timedelta(days=5)) if len(old) else today - timedelta(days=START_DAYS)
+    parts, d = [], start
+    while d <= today:
+        e = min(today, (pd.Timestamp(d) + pd.offsets.MonthEnd(0)).date())
+        try:
+            parts.append(pse_disclosures.search(d, e, section="financialReports"))
+        except Exception as ex:
+            print(f"reports {d} to {e}: failed ({ex})", flush=True)
+            break
+        d = e + timedelta(days=1)
+    listed = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=pse_disclosures.COLS)
+    listed = listed[~listed["template"].str.startswith("[Amend")]
+    todo = listed[~listed["edge_id"].isin(old["edge_id"])].drop_duplicates("edge_id")
+    print(f"reports: {len(todo)} new to read", flush=True)
+    rows, t0 = [], time.time()
+    for r in todo.sort_values("time", ascending=False).to_dict("records"):
+        if time.time() - t0 > max_minutes * 60:
+            print("reports: time is up; the next run carries on", flush=True)
+            break
+        try:
+            r.update(pse_disclosures.financial_numbers(pse_disclosures.document_text(r["edge_id"])))
+        except Exception as ex:
+            print(f"report {r['edge_id']}: failed ({ex})", flush=True)
+            continue
+        rows.append(r)
+        time.sleep(pause)
+    out = pd.concat([old, pd.DataFrame(rows)], ignore_index=True).drop_duplicates("edge_id").sort_values("time")
+    out.to_csv(REPORTS_FILE, index=False)
+    print(f"reports: {len(rows)} read, {len(out)} in all", flush=True)
+    return len(rows)
+
+
+def load_reports() -> pd.DataFrame:
+    """Reports with symbol, trading day counted from, and profit and revenue growth vs a year before."""
+    if not REPORTS_FILE.exists():
+        return pd.DataFrame()
+    df = pd.read_csv(REPORTS_FILE, parse_dates=["time", "period_end"])
+    uni = pd.read_csv(DATA_DIR / "ph" / "universe.csv", usecols=["cmpy_id", "symbol"])
+    df = df.merge(uni, on="cmpy_id", how="left").dropna(subset=["symbol"])
+    late = df["time"].dt.hour * 60 + df["time"].dt.minute >= 15 * 60 + 30
+    df["day"] = df["time"].dt.normalize() + pd.to_timedelta(late.astype(int), unit="D")
+    def growth(cur, prev):
+        g = (df[cur] - df[prev]) / df[prev].abs()
+        return g.where(df[prev].abs() > 0)
+    df["profit_growth"] = growth("net_parent_cur", "net_parent_prev").fillna(growth("net_income_cur", "net_income_prev"))
+    df["revenue_growth"] = growth("revenue_cur", "revenue_prev")
+    return df
 
 
 def is_insider_form(template) -> bool:

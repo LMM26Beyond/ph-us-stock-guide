@@ -34,16 +34,17 @@ def parse(text: str) -> pd.DataFrame:
     return df
 
 
-def search(start, end, pause: float = 0.3) -> pd.DataFrame:
-    """All disclosures filed between start and end (dates), newest first."""
+def search(start, end, pause: float = 0.3, section: str = "announcements") -> pd.DataFrame:
+    """All disclosures filed between start and end (dates), newest first.
+    section "financialReports" lists the quarterly and annual reports instead."""
     fmt = lambda d: pd.Timestamp(d).strftime("%m-%d-%Y")
     out, page = [], 1
     while True:
-        r = request("POST", f"{BASE}/announcements/search.ax", data={
+        r = request("POST", f"{BASE}/{section}/search.ax", data={
             "pageNo": page, "companyId": "", "keyword": "", "tmplNm": "",
             "fromDate": fmt(start), "toDate": fmt(end), "sortType": "",
             "dateSortType": "DESC", "cmpySortType": "ASC",
-        }, headers={"Referer": f"{BASE}/announcements/form.do"})
+        }, headers={"Referer": f"{BASE}/{section}/form.do"})
         df = parse(r.text)
         if df.empty and "openPopup" in r.text:  # page layout changed: show a sample
             i = r.text.index("openPopup")
@@ -80,3 +81,31 @@ def insider_trades(text: str) -> pd.DataFrame:
              "price": float(p.replace(",", ""))}
             for d, n, side, p in TRADE.findall(text)]
     return pd.DataFrame(rows, columns=["date", "shares", "side", "price"])
+
+
+NUM = r"(\(?-?[\d,]+(?:\.\d+)?\)?)"
+FIN_LINES = {
+    "revenue": r"Gross Revenue",
+    "net_income": r"Net Income/\(Loss\) After Tax",
+    "net_parent": r"Net Income(?:/\(Loss\))? Attributable to\s*Parent Equity Holder",
+    "eps": r"Earnings/\(Loss\) Per Share\s*\(Basic\)",
+}
+
+
+def _num(s: str) -> float:
+    neg = s.startswith("(") or s.startswith("-")
+    v = float(s.strip("()-").replace(",", ""))
+    return -v if neg else v
+
+
+def financial_numbers(text: str) -> dict:
+    """Headline figures of a quarterly (17-Q) or annual (17-A) report:
+    this period and the same period a year before, e.g. revenue_cur / revenue_prev."""
+    out = {}
+    m = re.search(r"(?:period|year) ended\s+([A-Z][a-z]{2} \d{1,2}, \d{4})", text)
+    out["period_end"] = pd.to_datetime(m.group(1), format="%b %d, %Y", errors="coerce") if m else pd.NaT
+    for key, label in FIN_LINES.items():
+        m = re.search(label + r"\s+" + NUM + r"\s+" + NUM, text)
+        if m:
+            out[f"{key}_cur"], out[f"{key}_prev"] = _num(m.group(1)), _num(m.group(2))
+    return out

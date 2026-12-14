@@ -21,7 +21,7 @@ concurrency:
 jobs:
   disclosures:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -49,5 +49,5 @@ jobs:
       - name: Store
         if: always()
         run: |
-          tar -czf disclosures.tar.gz data/disclosures.log $(ls data/ph/disclosures.csv data/ph/insider.csv 2>/dev/null)
+          tar -czf disclosures.tar.gz data/disclosures.log $(ls data/ph/disclosures.csv data/ph/insider.csv data/ph/fin_reports.csv 2>/dev/null)
           gh release upload data disclosures.tar.gz --clobber
