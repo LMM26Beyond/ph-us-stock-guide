@@ -214,3 +214,17 @@ def recent(days: int = 30, asof=None) -> dict:
                 item[k] = round(float(v)) if pd.notna(v) else None
         out.setdefault(r.symbol, []).append(item)
     return out
+
+
+def latest_reports() -> dict:
+    """{symbol: {date, kind, period_end, profit_growth, revenue_growth}} from each stock's newest report."""
+    df = load_reports()
+    if df.empty:
+        return {}
+    df = df.sort_values("time").groupby("symbol").tail(1)
+    f = lambda x: None if pd.isna(x) else round(float(x), 3)
+    return {r.symbol: {"date": r.time.strftime("%Y-%m-%d"),
+                       "kind": "annual" if str(r.template).startswith("Annual") else "quarterly",
+                       "period_end": None if pd.isna(r.period_end) else r.period_end.strftime("%Y-%m-%d"),
+                       "profit_growth": f(r.profit_growth), "revenue_growth": f(r.revenue_growth), "id": r.edge_id}
+            for r in df.itertuples()}

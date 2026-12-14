@@ -134,6 +134,7 @@ def write(market: str, events: pd.DataFrame, bench: pd.DataFrame, today: pd.Data
     shown = today if market == "ph" else today[today["liquid"]]
     rows = []
     filings = disclosures.recent(60) if market == "ph" else {}
+    reports = disclosures.latest_reports() if market == "ph" else {}
     for r in shown.itertuples():
         df = storage.load(market, r.symbol)
         if len(df) < 30:
@@ -156,6 +157,7 @@ def write(market: str, events: pd.DataFrame, bench: pd.DataFrame, today: pd.Data
                       for i, j in zip(idx, cols)],
             "outlook": o,
             "filings": filings.get(r.symbol, [])[:12],
+            "report": reports.get(r.symbol),
         }
         (out / "stocks" / market / f"{r.symbol}.json").write_text(json.dumps(page, separators=(",", ":")))
         rows.append([r.symbol, r.name, _num(r.close), o["call"], o.get("chance"), o.get("usual"),

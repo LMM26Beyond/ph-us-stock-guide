@@ -362,12 +362,21 @@ function candleChart(el, p) {
 }
 
 function money(x) { return x >= 1e6 ? `₱${(x / 1e6).toFixed(1)}M` : `₱${Math.round(x).toLocaleString()}`; }
+function reportLine(p) {
+  const r = p.report;
+  if (!r || r.profit_growth == null) return "";
+  const g = x => x == null ? "–" : `<b style="color:${x >= 0 ? "var(--up)" : "var(--down)"}">${x >= 0 ? "+" : ""}${Math.round(x * 100)}%</b>`;
+  return `<p class="note">Latest ${r.kind} report (period to ${fmtDate(r.period_end || r.date)}, filed ${fmtDate(r.date)}):
+    profit ${g(r.profit_growth)} and revenue ${g(r.revenue_growth)} against a year before.
+    Across the PSE in 2025–26, stocks whose profit jumped over 50% beat the PSEi in the next 20 days more often than those whose profit fell,
+    but on our own buy picks it made no clear difference, because the trend check already catches most of it.</p>`;
+}
 function filingsBox(p) {
   const f = p.filings;
-  if (p.market !== "ph" || !f) return "";
-  if (!f.length) return `<h2 style="margin-top:16px">Company filings</h2><p class="note">No filings in the last 60 days.</p>`;
+  if (p.market !== "ph" || !f) return reportLine(p);
+  if (!f.length) return reportLine(p) + `<h2 style="margin-top:16px">Company filings</h2><p class="note">No filings in the last 60 days.</p>`;
   const sold = f.filter(x => x.kind === "insider_sell").reduce((a, x) => a + (x.sold || 0) - (x.bought || 0), 0);
-  return `<h2 style="margin-top:16px">Company filings, last 60 days</h2>
+  return reportLine(p) + `<h2 style="margin-top:16px">Company filings, last 60 days</h2>
     <div class="scroll"><table><tbody>` + f.map(x => `<tr><td class="l">${fmtDate(x.date)}</td>
       <td class="l" style="white-space:normal"><a href="https://edge.pse.com.ph/openDiscViewer.do?edge_no=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.label)}</a>
       ${x.kind === "insider_buy" ? ` <span style="color:var(--up)">${money(x.bought - x.sold)}</span>` : ""}
