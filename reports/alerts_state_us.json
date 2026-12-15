@@ -1,26 +1,28 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-15",
  "regime": "Mixed",
  "buys": [
-  "PUBM",
-  "LIND",
   "HNGE",
+  "ARDT",
+  "PUBM",
+  "PRCH",
+  "LIND",
   "LFST",
+  "VREX",
+  "MLAB",
   "MGNI",
   "VAC",
-  "LILAK",
-  "MLAB",
+  "HAE",
+  "PVLA",
   "VSTS",
-  "THC",
-  "ANF",
+  "CHEF",
+  "GH",
+  "OOMA",
   "HAS",
-  "ABNB",
-  "PTGX",
-  "PACS",
-  "EAT",
   "GEO",
-  "DRH",
-  "SAIC",
-  "UFPT"
- ]
+  "NEO",
+  "ALKS"
+ ],
+ "shock": false,
+ "news": []
 }

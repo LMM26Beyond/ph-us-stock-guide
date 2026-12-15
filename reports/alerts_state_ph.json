@@ -1,8 +1,7 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-15",
  "regime": "Downtrend",
- "buys": [
-  "PNB",
-  "APX"
- ]
+ "buys": [],
+ "shock": true,
+ "news": []
 }
