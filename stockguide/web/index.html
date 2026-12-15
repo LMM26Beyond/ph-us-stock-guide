@@ -361,6 +361,31 @@ function candleChart(el, p) {
   svg.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
 }
 
+function money(x) { return x >= 1e6 ? `₱${(x / 1e6).toFixed(1)}M` : `₱${Math.round(x).toLocaleString()}`; }
+function reportLine(p) {
+  const r = p.report;
+  if (!r || r.profit_growth == null) return "";
+  const g = x => x == null ? "–" : `<b style="color:${x >= 0 ? "var(--up)" : "var(--down)"}">${x >= 0 ? "+" : ""}${Math.round(x * 100)}%</b>`;
+  return `<p class="note">Latest ${r.kind} report (period to ${fmtDate(r.period_end || r.date)}, filed ${fmtDate(r.date)}):
+    profit ${g(r.profit_growth)} and revenue ${g(r.revenue_growth)} against a year before.
+    Across the PSE in 2025–26, stocks whose profit jumped over 50% beat the PSEi in the next 20 days more often than those whose profit fell,
+    but on our own buy picks it made no clear difference, because the trend check already catches most of it.</p>`;
+}
+function filingsBox(p) {
+  const f = p.filings;
+  if (p.market !== "ph" || !f) return reportLine(p);
+  if (!f.length) return reportLine(p) + `<h2 style="margin-top:16px">Company filings</h2><p class="note">No filings in the last 60 days.</p>`;
+  const sold = f.filter(x => x.kind === "insider_sell").reduce((a, x) => a + (x.sold || 0) - (x.bought || 0), 0);
+  return reportLine(p) + `<h2 style="margin-top:16px">Company filings, last 60 days</h2>
+    <div class="scroll"><table><tbody>` + f.map(x => `<tr><td class="l">${fmtDate(x.date)}</td>
+      <td class="l" style="white-space:normal"><a href="https://edge.pse.com.ph/openDiscViewer.do?edge_no=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.label)}</a>
+      ${x.kind === "insider_buy" ? ` <span style="color:var(--up)">${money(x.bought - x.sold)}</span>` : ""}
+      ${x.kind === "insider_sell" ? ` <span style="color:var(--down)">${money(x.sold - x.bought)}</span>` : ""}</td></tr>`).join("") +
+    `</tbody></table></div>
+    ${sold > 1e6 ? `<p class="note"><b>Insiders sold over ₱1 million.</b> Across the PSE in 2025–26, stocks lagged the PSEi by about 3% in the 20 days after such sales and beat it only 28% of the time. On our own buy picks it made no difference, so this is a caution, not a sell rule.</p>` : ""}
+    <p class="note">From PSE Edge. Tap a filing to read it. In our test of two years of filings, no kind of filing reliably predicted the next month for our picks.</p>`;
+}
+
 let page = null;
 function renderStock(p) {
   const o = p.outlook, cur = CUR[p.market], trend = p.trend.toLowerCase();
@@ -393,6 +418,7 @@ function renderStock(p) {
     <div class="chart" id="cc"></div>
     <h2 style="margin-top:16px">Outlook: next ${p.horizon} trading days</h2>
     ${out}
+    ${filingsBox(p)}
     ${p.liquid ? "" : `<p class="note"><b>Thinly traded:</b> fewer than ₱5 million a day changes hands, so prices can jump and orders may not fill.</p>`}
     <p class="note">${v} A chance, not a promise: check the trend score and the company's news too.</p>`;
   $("#sheet-close").addEventListener("click", closeStock);

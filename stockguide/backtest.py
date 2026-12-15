@@ -99,6 +99,8 @@ class Rules:
     near_high: float | None = None  # buy only within this share of the 1-year high (0.8 = within 20%)
     sector_cap: int | None = None  # most stocks from one subsector
     rank: str = "score"          # "score" or "score_per_risk" (score / daily range)
+    stop_loss: float | None = None    # sell when the close falls this share below the buy price
+    take_profit: float | None = None  # sell when the close rises this share above the buy price
 
 
 def monthly_scores(snaps: pd.DataFrame, bench: pd.DataFrame) -> pd.DataFrame:
@@ -262,7 +264,7 @@ def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
                 if value + fee > cash:
                     continue
                 cash -= value + fee
-                pos[sym] = {"shares": shares, "cost": value + fee, "date": day, "peak": p, "n": n_day}
+                pos[sym] = {"shares": shares, "cost": value + fee, "date": day, "peak": p, "n": n_day, "px": p}
             pending_buy = []
 
         # 2. End of day: trailing stops.
@@ -274,6 +276,10 @@ def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
             a = atrs.at[day, sym]
             if rules.stops and not pd.isna(a) and c < q["peak"] - rules.atr_mult * a:
                 pending_sell.setdefault(sym, "stop")
+            if rules.stop_loss and c < q["px"] * (1 - rules.stop_loss):
+                pending_sell.setdefault(sym, "stop")
+            if rules.take_profit and c > q["px"] * (1 + rules.take_profit):
+                pending_sell.setdefault(sym, "target")
 
         # 3. Outside shock: sell everything while it lasts; buy again when it clears.
         in_shock = bool(shock.get(day, False)) if shock is not None else False
