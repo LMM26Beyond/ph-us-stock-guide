@@ -17,7 +17,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import alerts, backtest, storage
+from . import alerts, backtest, macro, storage
 from .config import REPORTS_DIR
 
 
@@ -100,7 +100,7 @@ def run(market: str, day: pd.Timestamp, today: pd.DataFrame, index_close: float)
     """Bring the paper account up to this day's data. Returns lines for the alerts."""
     acct = load(market)
     d = f"{day:%Y-%m-%d}"
-    rules = backtest.Rules(slots=backtest.SLOTS[market])
+    rules = backtest.app_rules(market)
     if acct and acct["equity"] and acct["equity"][-1][0] >= d:
         return []   # already run on this day's data
     lines = []
@@ -126,7 +126,7 @@ def run(market: str, day: pd.Timestamp, today: pd.DataFrame, index_close: float)
         sell = {s: "score" for s, q in acct["pos"].items() if q["score"] is None or q["score"] < rules.sell_below}
         free = rules.slots - (len(acct["pos"]) - len(sell))
         liq = today[today["liquid"]]
-        cand = backtest.candidates(liq, rules)
+        cand = macro.adjust_buys(market, backtest.candidates(liq, rules))   # the app's buy list
         buy = [s for s in cand["symbol"] if s not in acct["pos"]][:max(0, free)]
         if sell or buy:
             acct["orders"] = {"date": d, "sell": sell, "buy": buy}

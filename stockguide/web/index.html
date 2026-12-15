@@ -149,6 +149,12 @@ a { color: var(--s1); }
 .hold-form input:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
 .x { all: unset; cursor: pointer; color: var(--muted); padding: 0 6px; font-size: 16px; } .x:hover { color: var(--down); }
 .x:focus-visible { outline: 2px solid var(--focus); }
+  .shock { margin: 10px 0; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45; }
+  .shock.on { background: rgba(255, 90, 90, .14); border: 1px solid rgba(255, 90, 90, .45); }
+  .shock.off { background: rgba(80, 200, 140, .10); border: 1px solid rgba(80, 200, 140, .35); }
+  .shock ul { margin: 6px 0 0 18px; padding: 0; }
+  .shock a { color: inherit; }
+  tr.hl td { font-weight: 700; }
 </style>
 </head>
 <body>
@@ -384,6 +390,31 @@ function candleChart(el, p) {
   svg.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
 }
 
+function money(x) { return x >= 1e6 ? `₱${(x / 1e6).toFixed(1)}M` : `₱${Math.round(x).toLocaleString()}`; }
+function reportLine(p) {
+  const r = p.report;
+  if (!r || r.profit_growth == null) return "";
+  const g = x => x == null ? "–" : `<b style="color:${x >= 0 ? "var(--up)" : "var(--down)"}">${x >= 0 ? "+" : ""}${Math.round(x * 100)}%</b>`;
+  return `<p class="note">Latest ${r.kind} report (period to ${fmtDate(r.period_end || r.date)}, filed ${fmtDate(r.date)}):
+    profit ${g(r.profit_growth)} and revenue ${g(r.revenue_growth)} against a year before.
+    Across the PSE in 2025–26, stocks whose profit jumped over 50% beat the PSEi in the next 20 days more often than those whose profit fell,
+    but on our own buy picks it made no clear difference, because the trend check already catches most of it.</p>`;
+}
+function filingsBox(p) {
+  const f = p.filings;
+  if (p.market !== "ph" || !f) return reportLine(p);
+  if (!f.length) return reportLine(p) + `<h2 style="margin-top:16px">Company filings</h2><p class="note">No filings in the last 60 days.</p>`;
+  const sold = f.filter(x => x.kind === "insider_sell").reduce((a, x) => a + (x.sold || 0) - (x.bought || 0), 0);
+  return reportLine(p) + `<h2 style="margin-top:16px">Company filings, last 60 days</h2>
+    <div class="scroll"><table><tbody>` + f.map(x => `<tr><td class="l">${fmtDate(x.date)}</td>
+      <td class="l" style="white-space:normal"><a href="https://edge.pse.com.ph/openDiscViewer.do?edge_no=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.label)}</a>
+      ${x.kind === "insider_buy" ? ` <span style="color:var(--up)">${money(x.bought - x.sold)}</span>` : ""}
+      ${x.kind === "insider_sell" ? ` <span style="color:var(--down)">${money(x.sold - x.bought)}</span>` : ""}</td></tr>`).join("") +
+    `</tbody></table></div>
+    ${sold > 1e6 ? `<p class="note"><b>Insiders sold over ₱1 million.</b> Across the PSE in 2025–26, stocks lagged the PSEi by about 3% in the 20 days after such sales and beat it only 28% of the time. On our own buy picks it made no difference, so this is a caution, not a sell rule.</p>` : ""}
+    <p class="note">From PSE Edge. Tap a filing to read it. In our test of two years of filings, no kind of filing reliably predicted the next month for our picks.</p>`;
+}
+
 let page = null;
 function renderStock(p) {
   const o = p.outlook, cur = CUR[p.market], trend = p.trend.toLowerCase();
@@ -416,6 +447,7 @@ function renderStock(p) {
     <div class="chart" id="cc"></div>
     <h2 style="margin-top:16px">Outlook: next ${p.horizon} trading days</h2>
     ${out}
+    ${filingsBox(p)}
     ${p.liquid ? "" : `<p class="note"><b>Thinly traded:</b> fewer than ₱5 million a day changes hands, so prices can jump and orders may not fill.</p>`}
     <p class="note">${v} A chance, not a promise: check the trend score and the company's news too.</p>`;
   $("#sheet-close").addEventListener("click", closeStock);
@@ -464,6 +496,32 @@ addEventListener("resize", () => { clearTimeout(window._rt); window._rt = setTim
   if (current) charts(current);
   if (page) candleChart($("#cc"), page); }, 150); });
 
+function planCard(p) {
+  if (!p || !p.rows) return "";
+  const half = p.example * p.us_share, ph = p.example - half;
+  const rows = p.rows.map(r => `<tr${r.plan ? ' class="hl"' : ""}>
+    <td class="l">${esc(r.name)}</td><td>${pct(r.cagr)}</td><td>${pct(r.max_dd, 0)}</td><td>${pct(r.this_year)}</td></tr>`).join("");
+  return `<section class="card glass"><details><summary>Money plan: ${Math.round(100 * (1 - p.us_share))}% PSE, ${Math.round(100 * p.us_share)}% US</summary>
+    <p class="note">With ₱${num(p.example, 0)}: ₱${num(ph, 0)} for the PSE list (₱${num(ph / 10, 0)} a stock) and ₱${num(half, 0)}
+      (about $${num(p.us_usd, 0)}) for US stocks. The US list needs a broker with fractional shares; without one, use an S&P 500 index fund.
+      Move back to the split each January.</p>
+    <div class="scroll"><table><thead><tr><th class="l">In pesos, ${esc(p.start.slice(0, 4))}–${esc(p.end.slice(0, 4))}</th><th>Yearly</th><th>Worst drop</th><th>This year</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>
+    <p class="note">US results include only companies listed today, which flatters them; the S&P 500 rows have no such bias. The peso's fall from
+      ${num(p.usdphp_start, 2)} to ${num(p.usdphp, 2)} per dollar added to the US side.</p></details></section>`;
+}
+
+function shockBox(sh) {
+  if (!sh) return "";
+  const news = Object.entries(sh.news || {}).map(([k, rows]) =>
+    `<li><b>${esc(k)}</b>: ${rows.slice(0, 2).map(r => r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)).join(" · ")}</li>`).join("");
+  return `<div class="shock ${sh.shock ? "on" : "off"}">
+    <b>${sh.shock ? "Outside shock since " + esc(fmtDate(sh.since)) : "No outside shock"}</b>
+    ${sh.causes && sh.causes.length ? `<div>${sh.causes.map(esc).join(" · ")}</div>` : ""}
+    <div>${esc(sh.advice)}</div>
+    ${news ? `<ul>${news}</ul>` : ""}</div>`;
+}
+
 function render(m) {
   current = data[m] ? m : null;
   const d = data[m], app = $("#app");
@@ -479,6 +537,7 @@ function render(m) {
     <h2>The market</h2>
     <div class="state ${esc(d.state)}">${esc(d.state)}</div>
     <p class="note">${esc(d.advice)}</p>
+    ${shockBox(d.shock)}
     <div class="tiles">
       <div class="tile"><div class="label">${esc(iname)}</div><div class="value">${num(d.index.close)}</div></div>
       <div class="tile"><div class="label">vs 200-day average</div><div class="value">${pct(d.index.vs200)}</div></div>
@@ -487,6 +546,7 @@ function render(m) {
     </div>
     <div class="chart" id="idx"></div>
   </section>
+  ${planCard(data.plan)}
   ${d.alerts && d.alerts.length ? `<section class="card glass"><h2>Latest changes</h2><ul class="alerts">${d.alerts.map(a => `<li>${esc(a).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</li>`).join("")}</ul></section>` : ""}
   ${trackCard(m)}
   <section class="card glass">
@@ -533,7 +593,7 @@ function charts(m) {
     { name: "200-day average", short: "200-day", values: d.index_chart.sma200, color: "var(--s2)" }],
     { label: `${iname} over three years with its 200-day average` });
   lineChart($("#bt"), d.backtest.dates, [
-    { name: "Current rules", short: "Rules", values: d.backtest.rules, color: "var(--s1)" },
+    { name: d.backtest.name || "Current rules", short: "Rules", values: d.backtest.rules, color: "var(--s1)" },
     { name: `Hold the ${iname}`, short: iname, values: d.backtest.index, color: "var(--s2)" }],
     { label: "Back-test growth of 1", fmt: v => v.toFixed(1) + "×" });
 }
@@ -955,7 +1015,8 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
 function load() {
   const get = (f, store, m) => fetch(`${f}_${m}.json?t=${Date.now()}`, { cache: "no-store" })
     .then(r => r.ok ? r.json() : null).catch(() => null).then(j => { if (j) store[m] = j; else delete store[m]; });
-  return Promise.all(["ph", "us"].flatMap(m => [get("dashboard", data, m), get("outlook", outlook, m)]))
+  return Promise.all([...["ph", "us"].flatMap(m => [get("dashboard", data, m), get("outlook", outlook, m)]),
+                      get("dashboard", data, "plan")])
     .then(() => {
       if (!data.ph && !data.us) {
         $("#app").innerHTML = `<div class="card glass">Can't reach the server. This app needs an internet connection; check it and reopen.</div>`;

@@ -4,7 +4,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from . import alerts, analysis, backtest, dashboard, fundamentals, outlook, patterns, score, storage, study, track
+from . import alerts, analysis, backtest, dashboard, fundamentals, macro, outlook, patterns, score, storage, study, track
 from .config import BENCHMARK, DATA_DIR, REPORTS_DIR
 
 LABEL = {"ph": "Philippines (PSE)", "us": "United States"}
@@ -40,7 +40,7 @@ def analyze(market: str) -> None:
     today["name"] = today["symbol"].map(names(market)).fillna("")
     today = fundamentals.latest(market, today)
     cols = ["symbol", "name", "date", "close", "score", "trend", "momentum", "macd", "rsi", "candles",
-            "rsi14", "ret3m", "ret12m", "sma50", "sma200", "atr14", "value20", "liquid", "patterns",
+            "rsi14", "ret3m", "ret12m", "sma50", "sma200", "atr14", "value20", "hi52", "liquid", "patterns",
             *fundamentals.MEASURES]
     today[cols].sort_values("score", ascending=False).to_csv(
         DATA_DIR / market / "scores.csv", index=False, float_format="%.4g")
@@ -58,15 +58,15 @@ def analyze(market: str) -> None:
     (REPORTS_DIR / f"backtest_{market}.md").write_text(backtest.to_markdown(market, bt))
     ol = outlook.write(market, events, bench, today)
     (REPORTS_DIR / f"outlook_{market}.md").write_text(outlook.to_markdown(market, ol))
-    buys, avoid = buy_and_avoid(today)
+    buys, avoid = buy_and_avoid(today, market)
     dashboard.write(market, bench, today, reg, buys, avoid, bt, new_alerts, ol)
     print(f"  wrote reports/{market}.md, signals_{market}.md, backtest_{market}.md and outlook_{market}.md")
 
 
-def buy_and_avoid(today: pd.DataFrame):
+def buy_and_avoid(today: pd.DataFrame, market: str = "us"):
     """The report's buy list (top 20 candidates) and avoid list (20 weakest liquid stocks)."""
     liq = today[today["liquid"]]
-    buys = backtest.candidates(liq, backtest.Rules()).head(20)
+    buys = macro.adjust_buys(market, backtest.candidates(liq, backtest.app_rules(market))).head(20)
     return buys, liq[liq["score"] <= 25].sort_values("score").head(20)
 
 
@@ -86,6 +86,31 @@ def regime(bench: pd.DataFrame, today: pd.DataFrame):
         state = "Mixed"
         advice = "No clear direction."
     return state, advice, breadth
+
+
+def shock_section(market: str) -> list:
+    """Outside shocks (macro.py) and candle Rule 1, for the PSE buy list."""
+    from .config import SHOCK_MODE
+    st = macro.status(market)
+    if st is None:
+        return []
+    L = ["### Outside shocks", ""]
+    if st["shock"]:
+        L += [f"**Shock rule ON since {st['since']}.** " + st["advice"], ""]
+        L += [{"warn": "Setting: warning only. In the back-test, selling everything on a shock cut the "
+                       "worst drop from about −46% to −27% but also cut the yearly return, because it "
+                       "missed rebounds. The list below is not cut back.",
+               "keep_defensive": "Setting: sell everything except mining, power and food stocks; the "
+                                 "list below shows only those.",
+               "sell_all": "Setting: sell everything and buy nothing until the shock clears."}[SHOCK_MODE], ""]
+    else:
+        L += ["No outside shock: oil, the peso, the US fear index (VIX) and US rates are all calm"
+              + (f" (last shock cleared {st['since']})." if st["last_event"] == "buy" else "."), ""]
+    for kind, rows in st["news"].items():
+        L += [f"News warning ({kind}): " + " · ".join(r["title"] for r in rows[:3]), ""]
+    L += ["Stocks that closed at the day's high on a wide range (candle Rule 1) are left off "
+          "the list today: they fell within 10 days about 60% of the time.", ""]
+    return L
 
 
 def market_report(market, bench, today, stats, val) -> str:
@@ -113,18 +138,20 @@ def market_report(market, bench, today, stats, val) -> str:
         L += ["PSEi before the first recorded real value is rebuilt from the AETF "
               "PSEi-tracker ETF, scaled to index points.", ""]
 
-    rules = backtest.Rules()
-    buys, avoid = buy_and_avoid(today)
+    rules = backtest.app_rules(market)
+    buys, avoid = buy_and_avoid(today, market)
     L += ["## Buy candidates", "",
           f"Liquid stocks with a score of {rules.min_score:.0f} or more, above their 200-day "
           "average, not overextended (RSI ≤ 75, at most 30% above the 50-day average) and not "
-          f"too erratic (average daily range at most {100 * rules.max_atr_pct:.0f}% of the price). "
+          f"too erratic (average daily range at most {100 * rules.max_atr_pct:.0f}% of the price)"
+          + (", above the 50-day average and within 20% of the 1-year high. " if rules.above_sma50 else ". ") +
           f"Hold while the score stays at {rules.sell_below:.0f} or more; sell when it drops "
           f"below at a month-end. These are the rules tested in [the back-test](backtest_{market}.md).", ""]
     if state == "Downtrend":
         L += ["**The market is in a downtrend.** In the back-test, buying anyway did better than "
               "waiting (waiting missed the rebounds), but expect bigger swings: consider "
               "smaller amounts.", ""]
+    L += shock_section(market)
     L += table(buys, cur) if len(buys) else ["None today.", ""]
     example = 100_000 if market == "ph" else 10_000
     L += ["**How much to buy.** Split the money you set aside for "
@@ -252,7 +279,7 @@ def buy_plan(market: str, cash: float, held_value: float, held: set) -> list:
     if free <= 0 or not sc_path.exists():
         return L + ["Nothing to buy: all parts are used, or there are no scores yet (run analyze)."]
     sc = pd.read_csv(sc_path)
-    cand = backtest.candidates(sc[sc["liquid"]], backtest.Rules())
+    cand = backtest.candidates(sc[sc["liquid"]], backtest.app_rules(market))
     cand = cand[~cand["symbol"].isin(held)]
     costs = backtest.COSTS[market]
     rows, left = [], cash

@@ -3,11 +3,11 @@ import json
 import pandas as pd
 import pytest
 
-from stockguide import storage, track
+from stockguide import macro, storage, track
 
 
 def frame(scores: dict) -> pd.DataFrame:
-    rows = [dict(symbol=s, score=v, close=10.0, liquid=True, sma200=9.0, sma50=10.0, rsi14=60,
+    rows = [dict(symbol=s, score=v, close=10.0, liquid=True, sma200=9.0, sma50=9.5, hi52=10.5, rsi14=60,
                  value20=1e8, atr14=0.2) for s, v in scores.items()]
     return pd.DataFrame(rows)
 
@@ -21,6 +21,7 @@ def market(tmp_path, monkeypatch):
                for s in ("A", "B")}
     monkeypatch.setattr(storage, "load", lambda m, s, kind="stocks": candles.get(s, pd.DataFrame(columns=["open", "close"])))
     monkeypatch.setattr(track, "REPORTS_DIR", tmp_path)
+    monkeypatch.setattr(macro, "adjust_buys", lambda m, cand: cand)   # tested in test_macro
     return tmp_path
 
 

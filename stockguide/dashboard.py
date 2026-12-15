@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import backtest, storage, track
+from . import backtest, macro, storage, track
 from .config import BENCHMARK, DATA_DIR, REPORTS_DIR, ROOT
 
 WEB = Path(__file__).with_name("web")   # the page, app manifest and icons
@@ -66,7 +66,7 @@ def _replay(bt: dict) -> dict:
                                         "rules": [_num(x) for x in eq["rules"]], "index": [_num(x) for x in eq["index"]]}}
 
 
-def _scorecard(bt: dict, ol: dict | None) -> dict:
+def _scorecard(market: str, bt: dict, ol: dict | None) -> dict:
     """How the signals did lately: last month-end's buy and avoid lists since then, and the
     candle calls whose 10 days ended in the last 30 trading days."""
     s, close = bt["scores"], bt["close"].ffill()
@@ -80,7 +80,7 @@ def _scorecard(bt: dict, ol: dict | None) -> dict:
         liq = g[g["liquid"]]
         idx = res.iloc[-1] / res.asof(d) - 1
         out = {"since": f"{d:%Y-%m-%d}", "index": _num(idx)}
-        for k, picks in (("buy", backtest.candidates(liq, backtest.Rules()).head(20)),
+        for k, picks in (("buy", backtest.candidates(liq, backtest.app_rules(market)).head(20)),
                          ("avoid", liq[liq["score"] <= 25].sort_values("score").head(20))):
             syms = [x for x in picks["symbol"] if x in close]
             if not syms:
@@ -100,7 +100,9 @@ def write(market: str, bench: pd.DataFrame, today: pd.DataFrame, regime: tuple, 
     b = bench.iloc[-1]
     idx = bench[bench.index >= bench.index[-1] - pd.DateOffset(years=3)]
     res = bt["results"]
-    rules, index = res["Current rules"][0], res["Hold the index"][0]
+    name = backtest.APP_STRATEGY.get(market, "Current rules")
+    name = name if name in res else "Current rules"
+    rules, index = res[name][0], res["Hold the index"][0]
     eq = pd.DataFrame({"rules": _weekly(rules / rules.iloc[0]), "index": _weekly(index / index.iloc[0])})
     data = {
         "market": market, "date": f"{bench.index[-1]:%Y-%m-%d}", "index_name": BENCHMARK[market],
@@ -113,12 +115,13 @@ def write(market: str, bench: pd.DataFrame, today: pd.DataFrame, regime: tuple, 
                         "sma200": [_num(x, 2) for x in idx["sma200"]]},
         "buys": _rows(market, buys), "avoid": _rows(market, avoid),
         "slots": backtest.SLOTS[market],
-        "backtest": {"dates": [f"{d:%Y-%m-%d}" for d in eq.index],
+        "backtest": {"name": name, "dates": [f"{d:%Y-%m-%d}" for d in eq.index],
                      "rules": [_num(x) for x in eq["rules"]], "index": [_num(x) for x in eq["index"]],
                      "rules_stats": {k: _num(v) for k, v in backtest.stats(rules).items()},
                      "index_stats": {k: _num(v) for k, v in backtest.stats(index).items()}},
         "alerts": alerts,
-        "replay": _replay(bt), "scorecard": _scorecard(bt, ol), "track": track.summary(market),
+        "shock": macro.status(market),
+        "replay": _replay(bt), "scorecard": _scorecard(market, bt, ol), "track": track.summary(market),
     }
     REPORTS_DIR.mkdir(exist_ok=True)
     (REPORTS_DIR / f"dashboard_{market}.json").write_text(json.dumps(data, separators=(",", ":")))

@@ -22,7 +22,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import patterns, storage
+from . import disclosures, patterns, storage
 from .config import DATA_DIR
 
 HORIZON = 10      # trading days, about two weeks
@@ -142,6 +142,8 @@ def write(market: str, events: pd.DataFrame, bench: pd.DataFrame, today: pd.Data
     # Every PSE stock; US stocks only when liquid (thousands of thinly traded ones otherwise).
     shown = today if market == "ph" else today[today["liquid"]]
     rows = []
+    filings = disclosures.recent(60) if market == "ph" else {}
+    reports = disclosures.latest_reports() if market == "ph" else {}
     for r in shown.itertuples():
         df = storage.load(market, r.symbol)
         if len(df) < 30:
@@ -163,6 +165,8 @@ def write(market: str, events: pd.DataFrame, bench: pd.DataFrame, today: pd.Data
             "marks": [{"i": int(i), "name": found.columns[j], "dir": patterns.DIRECTION[found.columns[j]]}
                       for i, j in zip(idx, cols)],
             "outlook": o,
+            "filings": filings.get(r.symbol, [])[:12],
+            "report": reports.get(r.symbol),
         }
         (out / "stocks" / market / f"{r.symbol}.json").write_text(json.dumps(page, separators=(",", ":")))
         rows.append([r.symbol, r.name, _num(r.close), o["call"], o.get("chance"), o.get("usual"),

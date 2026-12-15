@@ -1,0 +1,45 @@
+name: Shock gauges
+
+# Oil, peso and US-rate history plus news headlines for the sell-everything
+# rule (stockguide/macro.py). The daily update keeps them current; this
+# workflow fills in the full history, stored as macro.tar.gz on the "data" release.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/macro.yml"
+      - "stockguide/macro.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro
+
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Download gauges and headlines
+        run: |
+          mkdir -p data
+          python -m stockguide macro 2>&1 | tee data/macro.log
+          exit ${PIPESTATUS[0]}
+
+      - name: Store
+        if: always()
+        run: |
+          tar -czf macro.tar.gz data/macro.log $(ls -d data/macro 2>/dev/null)
+          gh release upload data macro.tar.gz --clobber

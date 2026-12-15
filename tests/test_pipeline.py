@@ -74,7 +74,7 @@ def test_analyze_and_portfolio(data_dir, market, bench):
 def test_buy_plan_board_lots(data_dir):
     (data_dir / "data" / "ph").mkdir(parents=True)
     row = lambda sym, close: dict(symbol=sym, close=close, liquid=True, score=90, rsi14=60, value20=1e8,
-                                  sma200=0.9 * close, sma50=close, atr14=0.02 * close)
+                                  sma200=0.9 * close, sma50=0.95 * close, hi52=1.1 * close, atr14=0.02 * close)
     pd.DataFrame([row("A", 1.2), row("B", 1200.0), row("C", 30.0)]).to_csv(data_dir / "data" / "ph" / "scores.csv", index=False)
     out = "\n".join(report.buy_plan("ph", 100_000, 0.0, {"C"}))
     # 10 parts of P10,000: A at P1.20 trades in lots of 1,000; B at P1,200 in lots of 5; C is held.
