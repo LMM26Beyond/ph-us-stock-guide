@@ -20,7 +20,7 @@ from dataclasses import dataclass, replace
 import numpy as np
 import pandas as pd
 
-from . import analysis, fundamentals, score, storage
+from . import analysis, candle_rules, fundamentals, macro, score, storage
 from .config import BENCHMARK, DATA_DIR
 
 SLOTS = {"ph": 10, "us": 40}
@@ -86,6 +86,19 @@ class Rules:
     # each stock's amount by vol_target / (ATR / price), between half and double the even share.
     sizing: str = "equal"
     vol_target: float = 0.025
+    # Outside shocks (macro.py): sell everything when the rule switches on, buy the
+    # latest buy list again when it switches off.
+    shock_rule: bool = False
+    # Candle rules (candle_rules.py). rule1_skip: don't buy a stock on a Rule 1 day.
+    # candles_only: ignore the scores; buy Rule 2 stocks, sell on Rule 1 or after hold_days.
+    rule1_skip: bool = False
+    candles_only: bool = False
+    hold_days: int = 10
+    cash_rate: float = 0.0       # yearly interest on idle cash (money-market fund)
+    above_sma50: bool = False    # buy only stocks above their 50-day average
+    near_high: float | None = None  # buy only within this share of the 1-year high (0.8 = within 20%)
+    sector_cap: int | None = None  # most stocks from one subsector
+    rank: str = "score"          # "score" or "score_per_risk" (score / daily range)
 
 
 def monthly_scores(snaps: pd.DataFrame, bench: pd.DataFrame) -> pd.DataFrame:
@@ -136,7 +149,16 @@ def candidates(g: pd.DataFrame, rules: Rules) -> pd.DataFrame:
              & (g["rsi14"] <= 75) & (g["close"] <= 1.3 * g["sma50"])
              & (g["value20"] >= rules.min_value) & (g["close"] >= rules.min_price)
              & (g["atr14"] <= rules.max_atr_pct * g["close"]) & _fundamentals_ok(g, rules)
+             & ((g["close"] > g["sma50"]) if rules.above_sma50 else True)
+             & ((g["close"] >= rules.near_high * g["hi52"]) if rules.near_high and "hi52" in g else True)
              ].sort_values("score", ascending=False)
+
+
+def app_rules(market: str) -> Rules:
+    """The buy and sell rules the app's lists follow in each market."""
+    if market == "ph":   # tested on the PSE: see SHOCK_VARIANTS
+        return Rules(slots=SLOTS["ph"], above_sma50=True, near_high=0.8)
+    return Rules(slots=SLOTS[market])
 
 
 def _fundamentals_ok(g: pd.DataFrame, rules: Rules) -> pd.Series:
@@ -154,7 +176,11 @@ def _fundamentals_ok(g: pd.DataFrame, rules: Rules) -> pd.Series:
 
 
 def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
-             rules: Rules, capital: float, start=None) -> tuple[pd.Series, pd.DataFrame]:
+             rules: Rules, capital: float, start=None, shock: pd.Series | None = None,
+             candles: dict | None = None, shock_keep=(), sectors: dict | None = None) -> tuple[pd.Series, pd.DataFrame]:
+    """shock: True on days the sell-everything rule is on (macro.shock_state).
+    candles: candle_rules.panels(), needed for rule1_skip and candles_only.
+    shock_keep: symbols kept (and still bought) while the shock rule is on."""
     costs = COSTS[market]
     lots = market == "ph"
     opens, closes, atrs = px["open"], px["close"], px["atr"]
@@ -171,8 +197,41 @@ def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
     pending_sell, pending_buy = {}, []   # executed at the next open
     trades, equity = [], {}
     me_set = set(month_ends)
+    shock = shock if (rules.shock_rule and shock is not None) else None
+    r1 = candles["r1"] if candles is not None else None
+    was_shock, n_day, latest = False, 0, None
 
+    def flagged(frame, day, sym):
+        return frame is not None and sym in frame and day in frame.index and bool(frame.at[day, sym])
+
+    def queue_from_list(day, g):
+        free = rules.slots - (len(pos) - len(pending_sell))
+        if free <= 0:
+            return []
+        cand = candidates(g.reset_index(), rules)
+        cand = cand[~cand["symbol"].isin(pos)]
+        if rules.rank == "score_per_risk":
+            cand = cand.assign(_r=cand["score"] / (cand["atr14"] / cand["close"])).sort_values("_r", ascending=False)
+        if rules.sector_cap and sectors:
+            held = [sectors.get(x) for x in pos if x not in pending_sell]
+            keep = []
+            for x in cand["symbol"]:
+                sec = sectors.get(x)
+                if sec is None or held.count(sec) < rules.sector_cap:
+                    keep.append(x)
+                    held.append(sec)
+            cand = cand[cand["symbol"].isin(keep)]
+        if rules.rule1_skip:
+            cand = cand[~cand["symbol"].map(lambda s: flagged(r1, day, s)).astype(bool)]
+        cand = cand.head(free)
+        return list(zip(cand["symbol"], cand["atr14"] / cand["close"]))
+
+    prev_day = None
     for day in days:
+        n_day += 1
+        if rules.cash_rate and prev_day is not None:
+            cash *= (1 + rules.cash_rate) ** ((day - prev_day).days / 365)
+        prev_day = day
         # 1. Orders from yesterday fill at today's open (if the stock trades today).
         for sym, why in list(pending_sell.items()):
             p = opens.at[day, sym] if sym in opens else np.nan
@@ -203,7 +262,7 @@ def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
                 if value + fee > cash:
                     continue
                 cash -= value + fee
-                pos[sym] = {"shares": shares, "cost": value + fee, "date": day, "peak": p}
+                pos[sym] = {"shares": shares, "cost": value + fee, "date": day, "peak": p, "n": n_day}
             pending_buy = []
 
         # 2. End of day: trailing stops.
@@ -216,20 +275,42 @@ def simulate(market: str, scores: pd.DataFrame, regime: pd.Series, px: dict,
             if rules.stops and not pd.isna(a) and c < q["peak"] - rules.atr_mult * a:
                 pending_sell.setdefault(sym, "stop")
 
-        # 3. Month-end: score-based sells and new buys.
-        if day in me_set and day in by_date:
+        # 3. Outside shock: sell everything while it lasts; buy again when it clears.
+        in_shock = bool(shock.get(day, False)) if shock is not None else False
+        if in_shock:
+            for sym in pos:
+                if sym not in shock_keep:
+                    pending_sell.setdefault(sym, "shock")
+            pending_buy = [b for b in pending_buy if b[0] in shock_keep]
+        elif was_shock and not rules.candles_only and latest is not None:
+            pending_buy = queue_from_list(day, by_date[latest])
+        was_shock = in_shock
+        if day in by_date:
+            latest = day
+
+        # 4a. Candle rules only: sell on Rule 1 or after hold_days, buy Rule 2 stocks.
+        if rules.candles_only:
+            if not in_shock and candles is not None:
+                for sym, q in pos.items():
+                    if sym not in pending_sell and (flagged(r1, day, sym) or n_day - q["n"] >= rules.hold_days):
+                        pending_sell[sym] = "candle"
+                free = rules.slots - (len(pos) - len(pending_sell))
+                if free > 0 and day in candles["r2"].index:
+                    row = candles["r2"].loc[day]
+                    hits = [s for s in row.index[row.values] if s not in pos and s in opens]
+                    hits.sort(key=lambda s: -candles["size"].at[day, s])
+                    pending_buy = [(s, np.nan) for s in hits[:free]]
+        # 4b. Month-end: score-based sells and new buys.
+        elif day in me_set and day in by_date and (not in_shock or shock_keep):
             g = by_date[day]
             for sym in pos:
                 sc = g["score"].get(sym, np.nan)
                 if sym not in pending_sell and (pd.isna(sc) or sc < rules.sell_below):
                     pending_sell[sym] = "score"
             if not (rules.regime_filter and regime.get(day) == "Downtrend"):
-                free = rules.slots - (len(pos) - len(pending_sell))
-                if free > 0:
-                    cand = candidates(g.reset_index(), rules)
-                    cand = cand[~cand["symbol"].isin(pos)]
-                    cand = cand.head(free)
-                    pending_buy = list(zip(cand["symbol"], cand["atr14"] / cand["close"]))
+                pending_buy = queue_from_list(day, g)
+                if in_shock:
+                    pending_buy = [b for b in pending_buy if b[0] in shock_keep]
 
         equity[day] = cash + sum(q["shares"] * last_close.at[day, s] for s, q in pos.items()
                                  if not pd.isna(last_close.at[day, s]))
@@ -273,6 +354,19 @@ SIZING_VARIANTS = {
     "Current rules, smaller amounts in more volatile stocks": {"sizing": "volatility", "vol_target": 0.02},
     "Current rules, half as many stocks": {"slots": 0.5},   # share of the market's slots
 }
+# PSE only: candle Rule 1 and the outside-shock rule (macro.py).
+SHOCK_VARIANTS = {
+    "Current rules + Rule 1 (skip strong-close buys)": {"rule1_skip": True},
+    "Current rules + shock rule (sell everything)": {"shock_rule": True},
+    "Current rules + Rule 1 + shock rule, keep mining/power/food": {"rule1_skip": True, "shock_rule": True, "keep": True},
+    "Same + buy only above the 50-day average and within 20% of the 1-year high":
+        {"rule1_skip": True, "shock_rule": True, "keep": True, "above_sma50": True, "near_high": 0.8},
+    "Same, with idle cash in a money-market fund at 4% a year":
+        {"rule1_skip": True, "shock_rule": True, "keep": True, "above_sma50": True, "near_high": 0.8,
+         "cash_rate": 0.04},
+}
+# The strategy the app follows in each market (falls back to "Current rules").
+APP_STRATEGY = {"ph": "Same + buy only above the 50-day average and within 20% of the 1-year high"}
 # Tried in the US only, where SEC filings give the figures known on each past date.
 FUNDAMENTAL_VARIANTS = {
     "Current rules + only profitable companies": {"profitable": True},
@@ -295,12 +389,20 @@ def run(market: str, events_snaps=None) -> dict:
     px = panels(market, held)
     start = max(scores["date"].min(), bench["sma200"].first_valid_index())
     cap = CAPITAL[market]
+    extra = {}
+    if market == "ph" and macro.status("ph") is not None:
+        idx = storage.load("ph", "PSEI", "indexes")
+        extra = {"shock": macro.shock_state(idx)["shock"], "candles": candle_rules.panels("ph", held, idx)}
+        variants |= SHOCK_VARIANTS
+    keep = macro.defensive(market)
     results = {}
     for name, kw in variants.items():
         if isinstance(kw.get("slots"), float):
             kw = kw | {"slots": int(SLOTS[market] * kw["slots"])}
+        kw = dict(kw)
+        k = keep if kw.pop("keep", False) else ()
         rules = replace(Rules(slots=SLOTS[market]), **kw)
-        eq, tr = simulate(market, scores, regime, px, rules, cap, start)
+        eq, tr = simulate(market, scores, regime, px, rules, cap, start, shock_keep=k, **extra)
         results[name] = (eq, tr)
     eq0 = results["Current rules"][0]
     b = bench["close"].reindex(eq0.index).ffill()
@@ -368,6 +470,26 @@ def to_markdown(market: str, out: dict) -> str:
           "amount. It gives smaller drops for a lower return: a choice for a cautious investor, "
           "not a free improvement. Holding fewer stocks made the swings bigger without "
           "raising the return in the tuned period, so keep the full number of stocks."]
+
+    shock = [n for n in res if n in SHOCK_VARIANTS]
+    if shock:
+        L += ["", "## Outside shocks and candle Rule 1", "",
+              "The shock rule sells everything when oil, the peso, the US fear index (VIX) or US "
+              "rates jump while the PSEi is below its 50-day average, and buys the latest list "
+              "again after two calm weeks with the PSEi back above it. Rule 1 skips buying a "
+              "stock on a day it closed at its high on a wide range. News headlines are not "
+              "part of the test: they have no usable history.", "",
+              "| Strategy | Yearly return | Worst drop | Tuned period | Test period |", "|---|---:|---:|---:|---:|"]
+        for name in ["Current rules", *shock, "Hold the index"]:
+            eq = res[name][0]
+            s = stats(eq)
+            L.append(f"| {name} | {pct(s.get('cagr'))} | {pct(s.get('max_dd'))} | "
+                     f"{pct(stats(eq[eq.index <= TUNED_UNTIL]).get('cagr'))} | "
+                     f"{pct(stats(eq[eq.index > TUNED_UNTIL]).get('cagr'))} |")
+        L += ["", "Selling everything on a shock cuts the worst drop but misses rebounds, so it "
+              "earns less; keeping mining, power and food stocks (which fell least in past "
+              "shocks) recovers most of the gap. The app follows that last one (SHOCK_MODE in "
+              "stockguide/config.py)."]
 
     fund = [n for n in res if n in FUNDAMENTAL_VARIANTS]
     if fund:

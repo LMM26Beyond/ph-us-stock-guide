@@ -8,15 +8,16 @@ import json
 
 import pandas as pd
 
-from . import backtest
+from . import backtest, macro
 from .config import DATA_DIR, REPORTS_DIR
 
 LIST_SIZE = 20   # the report's buy list
 
 
-def buy_list(today: pd.DataFrame) -> list:
+def buy_list(today: pd.DataFrame, market: str = "us") -> list:
     liq = today[today["liquid"]]
-    return backtest.candidates(liq, backtest.Rules()).head(LIST_SIZE)["symbol"].tolist()
+    cand = macro.adjust_buys(market, backtest.candidates(liq, backtest.app_rules(market)))
+    return cand.head(LIST_SIZE)["symbol"].tolist()
 
 
 def is_month_end(day: pd.Timestamp) -> bool:
@@ -25,7 +26,8 @@ def is_month_end(day: pd.Timestamp) -> bool:
 
 
 def changes(market: str, day: pd.Timestamp, state: str, today: pd.DataFrame, prev: dict | None) -> list:
-    buys = buy_list(today)
+    buys = buy_list(today, market)
+    shock = macro.status(market)
     score = today.set_index("symbol")["score"]
     sell_below = backtest.Rules().sell_below
     fmt = lambda syms: ", ".join(f"{s} ({score.get(s, float('nan')):.0f})" for s in syms)
@@ -35,6 +37,13 @@ def changes(market: str, day: pd.Timestamp, state: str, today: pd.DataFrame, pre
     else:
         if prev.get("regime") != state:
             L.append(f"**Market trend changed: {prev.get('regime')} → {state}.**")
+        if shock is not None and bool(prev.get("shock")) != shock["shock"]:
+            L.append("**Outside shock: " + "; ".join(shock["causes"]) + ". " + shock["advice"] + "**"
+                     if shock["shock"] else
+                     "**Outside shock cleared: the gauges have been calm for two weeks. Follow the buy list again.**")
+        for kind in shock["news"] if shock else {}:
+            if kind not in prev.get("news", []):
+                L.append(f"News warning ({kind}): " + shock["news"][kind][0]["title"])
         new = [s for s in buys if s not in prev.get("buys", [])]
         gone = [s for s in prev.get("buys", []) if s not in buys]
         if new:
@@ -63,7 +72,10 @@ def run(market: str, day: pd.Timestamp, state: str, today: pd.DataFrame) -> list
         return []
     L = changes(market, day, state, today, prev)
     REPORTS_DIR.mkdir(exist_ok=True)
-    path.write_text(json.dumps({"date": f"{day:%Y-%m-%d}", "regime": state, "buys": buy_list(today)}, indent=1))
+    shock = macro.status(market)
+    path.write_text(json.dumps({"date": f"{day:%Y-%m-%d}", "regime": state, "buys": buy_list(today, market),
+                                "shock": bool(shock and shock["shock"]),
+                                "news": sorted(shock["news"]) if shock else []}, indent=1))
     if L:
         label = "PSE" if market == "ph" else "US"
         out.write_text(f"### {label}, data of {day:%a %d %b %Y}\n\n" + "\n".join(f"- {x}" for x in L) + "\n")

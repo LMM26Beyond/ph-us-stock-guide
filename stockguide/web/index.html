@@ -120,6 +120,12 @@ a { color: var(--s1); }
 .big-call { font-size: 26px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
 .big-call::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: currentColor; box-shadow: 0 0 14px currentColor; }
 .big-call.up { color: var(--up); } .big-call.down { color: var(--down); } .big-call.none { color: var(--text-2); }
+  .shock { margin: 10px 0; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45; }
+  .shock.on { background: rgba(255, 90, 90, .14); border: 1px solid rgba(255, 90, 90, .45); }
+  .shock.off { background: rgba(80, 200, 140, .10); border: 1px solid rgba(80, 200, 140, .35); }
+  .shock ul { margin: 6px 0 0 18px; padding: 0; }
+  .shock a { color: inherit; }
+  tr.hl td { font-weight: 700; }
 </style>
 </head>
 <body>
@@ -435,6 +441,32 @@ addEventListener("resize", () => { clearTimeout(window._rt); window._rt = setTim
   if (current) charts(current);
   if (page) candleChart($("#cc"), page); }, 150); });
 
+function planCard(p) {
+  if (!p || !p.rows) return "";
+  const half = p.example * p.us_share, ph = p.example - half;
+  const rows = p.rows.map(r => `<tr${r.plan ? ' class="hl"' : ""}>
+    <td class="l">${esc(r.name)}</td><td>${pct(r.cagr)}</td><td>${pct(r.max_dd, 0)}</td><td>${pct(r.this_year)}</td></tr>`).join("");
+  return `<section class="card glass"><details><summary>Money plan: ${Math.round(100 * (1 - p.us_share))}% PSE, ${Math.round(100 * p.us_share)}% US</summary>
+    <p class="note">With ₱${num(p.example, 0)}: ₱${num(ph, 0)} for the PSE list (₱${num(ph / 10, 0)} a stock) and ₱${num(half, 0)}
+      (about $${num(p.us_usd, 0)}) for US stocks. The US list needs a broker with fractional shares; without one, use an S&P 500 index fund.
+      Move back to the split each January.</p>
+    <div class="scroll"><table><thead><tr><th class="l">In pesos, ${esc(p.start.slice(0, 4))}–${esc(p.end.slice(0, 4))}</th><th>Yearly</th><th>Worst drop</th><th>This year</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>
+    <p class="note">US results include only companies listed today, which flatters them; the S&P 500 rows have no such bias. The peso's fall from
+      ${num(p.usdphp_start, 2)} to ${num(p.usdphp, 2)} per dollar added to the US side.</p></details></section>`;
+}
+
+function shockBox(sh) {
+  if (!sh) return "";
+  const news = Object.entries(sh.news || {}).map(([k, rows]) =>
+    `<li><b>${esc(k)}</b>: ${rows.slice(0, 2).map(r => r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)).join(" · ")}</li>`).join("");
+  return `<div class="shock ${sh.shock ? "on" : "off"}">
+    <b>${sh.shock ? "Outside shock since " + esc(fmtDate(sh.since)) : "No outside shock"}</b>
+    ${sh.causes && sh.causes.length ? `<div>${sh.causes.map(esc).join(" · ")}</div>` : ""}
+    <div>${esc(sh.advice)}</div>
+    ${news ? `<ul>${news}</ul>` : ""}</div>`;
+}
+
 function render(m) {
   current = data[m] ? m : null;
   const d = data[m], app = $("#app");
@@ -449,6 +481,7 @@ function render(m) {
     <h2>The market</h2>
     <div class="state ${esc(d.state)}">${esc(d.state)}</div>
     <p class="note">${esc(d.advice)}</p>
+    ${shockBox(d.shock)}
     <div class="tiles">
       <div class="tile"><div class="label">${esc(iname)}</div><div class="value">${num(d.index.close)}</div></div>
       <div class="tile"><div class="label">vs 200-day average</div><div class="value">${pct(d.index.vs200)}</div></div>
@@ -457,6 +490,7 @@ function render(m) {
     </div>
     <div class="chart" id="idx"></div>
   </section>
+  ${planCard(data.plan)}
   ${d.alerts && d.alerts.length ? `<section class="card glass"><h2>Latest changes</h2><ul class="alerts">${d.alerts.map(a => `<li>${esc(a).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</li>`).join("")}</ul></section>` : ""}
   <section class="card glass">
     <h2>Buy candidates</h2>
@@ -493,7 +527,7 @@ function charts(m) {
     { name: "200-day average", short: "200-day", values: d.index_chart.sma200, color: "var(--s2)" }],
     { label: `${iname} over three years with its 200-day average` });
   lineChart($("#bt"), d.backtest.dates, [
-    { name: "Current rules", short: "Rules", values: d.backtest.rules, color: "var(--s1)" },
+    { name: d.backtest.name || "Current rules", short: "Rules", values: d.backtest.rules, color: "var(--s1)" },
     { name: `Hold the ${iname}`, short: iname, values: d.backtest.index, color: "var(--s2)" }],
     { label: "Back-test growth of 1", fmt: v => v.toFixed(1) + "×" });
 }
@@ -507,7 +541,8 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
 function load() {
   const get = (f, store, m) => fetch(`${f}_${m}.json?t=${Date.now()}`, { cache: "no-store" })
     .then(r => r.ok ? r.json() : null).catch(() => null).then(j => { if (j) store[m] = j; else delete store[m]; });
-  return Promise.all(["ph", "us"].flatMap(m => [get("dashboard", data, m), get("outlook", outlook, m)]))
+  return Promise.all([...["ph", "us"].flatMap(m => [get("dashboard", data, m), get("outlook", outlook, m)]),
+                      get("dashboard", data, "plan")])
     .then(() => {
       if (!data.ph && !data.us) {
         $("#app").innerHTML = `<div class="card glass">Can't reach the server. This app needs an internet connection; check it and reopen.</div>`;
