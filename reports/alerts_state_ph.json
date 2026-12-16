@@ -1,7 +1,12 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "regime": "Downtrend",
- "buys": [],
+ "buys": [
+  "APX"
+ ],
  "shock": true,
- "news": []
+ "news": [
+  "politics",
+  "war"
+ ]
 }

@@ -13,7 +13,7 @@ inverted_hammer,up,79444,-0.044,-0.188,-0.141,46.902,-2.924,False,no reliable ed
 three_white_soldiers,up,1122,-0.437,-0.213,-0.666,44.920,0.634,False,no reliable edge,0.000
 golden_cross,up,15529,-0.039,-0.272,-0.399,46.642,-3.396,True,works in reverse,-0.272
 volume_surge_up,up,90584,-1.011,-1.390,-1.822,44.255,-16.156,True,works in reverse,-1.390
-death_cross,down,16037,0.111,0.150,0.407,52.042,0.637,True,no reliable edge,0.000
+death_cross,down,16037,0.111,0.150,0.406,52.042,0.637,True,no reliable edge,0.000
 bearish_engulfing,down,134505,0.057,0.141,0.087,52.496,-0.866,True,no reliable edge,0.000
 evening_star,down,9594,0.036,0.121,0.165,52.512,-0.153,True,no reliable edge,0.000
 dark_cloud_cover,down,35132,0.061,0.101,0.111,52.872,-1.523,False,no reliable edge,0.000

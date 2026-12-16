@@ -7,32 +7,32 @@ A signal is called *working* only if it appeared at least 30 times, its result i
 | Signal | Expects | Count | Excess 5d | Excess 10d | Excess 20d | Right way 10d | t | Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | breakout 52w high | up | 3,586 | +0.66% | +0.84% | +1.90% | 48% | +3.7 | works as expected |
-| golden cross | up | 744 | +0.32% | +0.21% | +0.07% | 48% | +0.7 | no reliable edge |
-| inverted hammer | up | 6,075 | +0.17% | +0.13% | +0.02% | 50% | +0.6 | no reliable edge |
-| volume surge up | up | 7,746 | -0.01% | +0.03% | +0.14% | 44% | -0.6 | no reliable edge |
-| bullish harami | up | 5,750 | +0.02% | +0.02% | +0.13% | 48% | +0.1 | no reliable edge |
+| golden cross | up | 744 | +0.32% | +0.22% | +0.07% | 48% | +0.7 | no reliable edge |
+| inverted hammer | up | 6,077 | +0.17% | +0.12% | +0.01% | 50% | +0.6 | no reliable edge |
+| volume surge up | up | 7,747 | -0.01% | +0.04% | +0.14% | 44% | -0.6 | no reliable edge |
+| bullish harami | up | 5,751 | +0.02% | +0.02% | +0.13% | 48% | +0.1 | no reliable edge |
 | rsi oversold exit | up | 2,948 | -0.08% | -0.08% | -0.01% | 47% | -2.1 | no reliable edge |
-| bullish marubozu | up | 8,029 | -0.26% | -0.21% | -0.13% | 43% | -2.3 | works in reverse |
-| bullish engulfing | up | 5,383 | -0.39% | -0.27% | -0.45% | 44% | -2.8 | works in reverse |
+| bullish marubozu | up | 8,031 | -0.26% | -0.21% | -0.13% | 43% | -2.3 | works in reverse |
+| bullish engulfing | up | 5,384 | -0.39% | -0.27% | -0.45% | 44% | -2.8 | works in reverse |
 | macd cross up | up | 8,729 | -0.18% | -0.28% | -0.27% | 44% | -4.2 | works in reverse |
 | piercing line | up | 530 | -0.18% | -0.34% | -0.53% | 47% | -2.0 | works in reverse |
-| hammer | up | 4,815 | -0.49% | -0.62% | -0.78% | 44% | -5.4 | works in reverse |
+| hammer | up | 4,815 | -0.49% | -0.62% | -0.78% | 44% | -5.3 | works in reverse |
 | dragonfly doji | up | 2,556 | -0.48% | -0.67% | -0.76% | 42% | -5.3 | works in reverse |
 | morning star | up | 459 | -0.66% | -1.25% | -0.80% | 36% | -3.2 | works in reverse |
 | three white soldiers | up | 77 | -1.62% | -1.66% | -1.94% | 30% | -2.3 | works in reverse |
-| gravestone doji | down | 1,417 | +0.39% | +0.68% | +1.09% | 52% | +2.9 | works in reverse |
+| gravestone doji | down | 1,419 | +0.40% | +0.68% | +1.10% | 52% | +2.9 | works in reverse |
 | evening star | down | 473 | +0.44% | +0.48% | +0.68% | 46% | +1.2 | no reliable edge |
-| rsi overbought exit | down | 4,162 | +0.20% | +0.47% | +0.86% | 52% | +1.2 | no reliable edge |
-| bearish marubozu | down | 10,008 | +0.32% | +0.33% | +0.29% | 49% | +4.6 | works in reverse |
-| shooting star | down | 3,831 | +0.22% | +0.31% | +0.58% | 52% | +1.0 | no reliable edge |
-| volume surge down | down | 5,722 | +0.34% | +0.23% | +0.29% | 49% | -0.4 | no reliable edge |
-| bearish engulfing | down | 6,779 | +0.10% | +0.16% | +0.12% | 52% | +1.1 | no reliable edge |
-| macd cross down | down | 9,276 | +0.04% | +0.11% | +0.03% | 51% | +1.6 | no reliable edge |
-| bearish harami | down | 3,468 | -0.03% | +0.04% | +0.01% | 54% | +0.1 | no reliable edge |
+| rsi overbought exit | down | 4,163 | +0.20% | +0.47% | +0.85% | 52% | +1.1 | no reliable edge |
+| bearish marubozu | down | 10,010 | +0.32% | +0.33% | +0.29% | 49% | +4.6 | works in reverse |
+| shooting star | down | 3,835 | +0.21% | +0.30% | +0.57% | 52% | +1.0 | no reliable edge |
+| volume surge down | down | 5,724 | +0.34% | +0.23% | +0.29% | 49% | -0.4 | no reliable edge |
+| bearish engulfing | down | 6,781 | +0.10% | +0.16% | +0.12% | 52% | +1.0 | no reliable edge |
+| macd cross down | down | 9,277 | +0.04% | +0.12% | +0.03% | 51% | +1.6 | no reliable edge |
+| bearish harami | down | 3,469 | -0.03% | +0.04% | +0.01% | 54% | +0.1 | no reliable edge |
 | breakdown 52w low | down | 3,168 | -0.07% | +0.03% | +0.21% | 50% | +0.1 | no reliable edge |
 | death cross | down | 610 | -0.04% | -0.04% | -0.09% | 54% | -0.2 | no reliable edge |
 | dark cloud cover | down | 1,052 | +0.31% | -0.18% | -0.34% | 56% | -0.4 | no reliable edge |
-| hanging man | down | 6,030 | -0.35% | -0.25% | -0.11% | 56% | -3.3 | works as expected |
-| three black crows | down | 182 | +0.32% | -0.27% | +0.34% | 51% | -0.6 | no reliable edge |
+| hanging man | down | 6,034 | -0.35% | -0.25% | -0.11% | 56% | -3.3 | works as expected |
+| three black crows | down | 182 | +0.32% | -0.27% | +0.35% | 51% | -0.6 | no reliable edge |
 
 Past results do not guarantee future ones. Survivorship: stocks that were delisted are missing from the data, which flatters long-run returns a little.
