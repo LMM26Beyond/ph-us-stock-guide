@@ -8,16 +8,16 @@ Costs per trade: 0.25% commission (min ₱20) + 12% VAT, 0.015% PSE and SCCP fee
 
 | Strategy | Yearly return | Total | Worst drop | Sharpe | Trades | Wins | Avg trade |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Current rules | +6.5% | +115.3% | -45.7% | 0.40 | 223 | 34% | +3.9% |
+| Current rules | +6.5% | +115.8% | -45.7% | 0.40 | 223 | 34% | +3.9% |
 | Old rules (3 × ATR trailing stop, no buys in a downtrend, sell below 50, no range limit) | -0.7% | -7.9% | -47.4% | 0.03 | 490 | 33% | -0.3% |
-| Current rules, smaller amounts in more volatile stocks | +4.8% | +76.4% | -33.9% | 0.37 | 226 | 35% | +3.9% |
+| Current rules, smaller amounts in more volatile stocks | +4.8% | +76.6% | -33.9% | 0.37 | 226 | 35% | +3.9% |
 | Current rules, half as many stocks | -0.3% | -3.9% | -59.6% | 0.12 | 111 | 34% | +1.1% |
-| Current rules + Rule 1 (skip strong-close buys) | +8.2% | +160.5% | -42.9% | 0.47 | 222 | 35% | +4.4% |
+| Current rules + Rule 1 (skip strong-close buys) | +8.2% | +160.6% | -42.9% | 0.47 | 222 | 35% | +4.4% |
 | Current rules + shock rule (sell everything) | +3.7% | +55.4% | -26.6% | 0.34 | 368 | 39% | +1.8% |
-| Current rules + Rule 1 + shock rule, keep mining/power/food | +5.9% | +101.4% | -26.4% | 0.42 | 295 | 40% | +2.5% |
-| Same + buy only above the 50-day average and within 20% of the 1-year high | +6.4% | +113.9% | -25.5% | 0.44 | 285 | 40% | +3.0% |
-| Same, with idle cash in a money-market fund at 4% a year | +7.5% | +142.5% | -25.3% | 0.50 | 286 | 40% | +2.7% |
-| Hold the index | -1.7% | -19.2% | -47.9% | -0.01 | – | – | – |
+| Current rules + Rule 1 + shock rule, keep mining/power/food | +5.9% | +102.4% | -26.4% | 0.42 | 295 | 40% | +2.5% |
+| Same + buy only above the 50-day average and within 20% of the 1-year high | +6.5% | +115.5% | -25.5% | 0.44 | 285 | 40% | +3.0% |
+| Same, with idle cash in a money-market fund at 4% a year | +7.6% | +144.3% | -25.3% | 0.50 | 286 | 40% | +2.7% |
+| Hold the index | -1.7% | -18.6% | -47.9% | -0.01 | – | – | – |
 
 "Hold the index" is the PSEi with no costs and no dividends; the stock prices also exclude dividends, so the comparison is like for like.
 
@@ -28,7 +28,7 @@ The rule settings were the best of those tried on data up to Dec 2022, and the s
 | Period | Current rules | PSEi |
 |---|---:|---:|
 | To Dec 2022 (tuned) | +5.0% a year | -1.8% a year |
-| From Jan 2023 (test) | +9.0% a year | -1.5% a year |
+| From Jan 2023 (test) | +9.1% a year | -1.3% a year |
 
 ## Position size
 
@@ -36,7 +36,7 @@ The current rules put an equal amount in each of up to 10 stocks. Two alternativ
 
 | Strategy | Yearly return | Worst drop | Tuned period | Test period |
 |---|---:|---:|---:|---:|
-| Current rules | +6.5% | -45.7% | +5.0% | +9.0% |
+| Current rules | +6.5% | -45.7% | +5.0% | +9.1% |
 | Current rules, smaller amounts in more volatile stocks | +4.8% | -33.9% | +3.1% | +8.2% |
 | Current rules, half as many stocks | -0.3% | -59.6% | -5.8% | +12.0% |
 
@@ -48,13 +48,13 @@ The shock rule sells everything when oil, the peso, the US fear index (VIX) or U
 
 | Strategy | Yearly return | Worst drop | Tuned period | Test period |
 |---|---:|---:|---:|---:|
-| Current rules | +6.5% | -45.7% | +5.0% | +9.0% |
+| Current rules | +6.5% | -45.7% | +5.0% | +9.1% |
 | Current rules + Rule 1 (skip strong-close buys) | +8.2% | -42.9% | +5.8% | +13.2% |
 | Current rules + shock rule (sell everything) | +3.7% | -26.6% | +5.2% | +0.2% |
-| Current rules + Rule 1 + shock rule, keep mining/power/food | +5.9% | -26.4% | +5.6% | +5.9% |
-| Same + buy only above the 50-day average and within 20% of the 1-year high | +6.4% | -25.5% | +6.2% | +6.2% |
-| Same, with idle cash in a money-market fund at 4% a year | +7.5% | -25.3% | +7.4% | +7.2% |
-| Hold the index | -1.7% | -47.9% | -1.8% | -1.5% |
+| Current rules + Rule 1 + shock rule, keep mining/power/food | +5.9% | -26.4% | +5.6% | +6.0% |
+| Same + buy only above the 50-day average and within 20% of the 1-year high | +6.5% | -25.5% | +6.2% | +6.4% |
+| Same, with idle cash in a money-market fund at 4% a year | +7.6% | -25.3% | +7.4% | +7.4% |
+| Hold the index | -1.7% | -47.9% | -1.8% | -1.3% |
 
 Selling everything on a shock cuts the worst drop but misses rebounds, so it earns less; keeping mining, power and food stocks (which fell least in past shocks) recovers most of the gap. The app follows that last one (SHOCK_MODE in stockguide/config.py).
 
@@ -74,7 +74,7 @@ Selling everything on a shock cuts the worst drop but misses rebounds, so it ear
 | 2023 | -4.0% | +1.7% | -5.7% |
 | 2024 | +41.8% | +2.8% | +39.0% |
 | 2025 | +19.6% | -4.4% | +24.0% |
-| 2026 | -11.8% | -5.8% | -6.0% |
+| 2026 | -11.7% | -5.2% | -6.5% |
 
 ## Verdict
 

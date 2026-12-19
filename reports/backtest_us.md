@@ -8,14 +8,14 @@ Costs per trade: no commission, 0.003% regulatory fees and 0.05% slippage each w
 
 | Strategy | Yearly return | Total | Worst drop | Sharpe | Trades | Wins | Avg trade |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Current rules | +17.0% | +318.8% | -43.3% | 0.65 | 506 | 41% | +15.9% |
-| Old rules (3 × ATR trailing stop, no buys in a downtrend, sell below 50, no range limit) | -0.7% | -5.9% | -41.9% | 0.08 | 1924 | 35% | +0.2% |
-| Current rules, smaller amounts in more volatile stocks | +10.8% | +154.7% | -30.6% | 0.59 | 528 | 41% | +16.6% |
-| Current rules, half as many stocks | +16.1% | +291.6% | -49.6% | 0.63 | 244 | 44% | +16.1% |
-| Current rules + only profitable companies | +10.8% | +154.7% | -45.0% | 0.50 | 536 | 40% | +9.4% |
-| Current rules + only ROE of 15% or more | +11.7% | +173.6% | -39.4% | 0.54 | 549 | 40% | +9.7% |
-| Current rules + only P/E of 25 or less | +9.7% | +133.4% | -41.7% | 0.49 | 563 | 44% | +8.1% |
-| Hold the index | +11.9% | +179.5% | -33.9% | 0.69 | – | – | – |
+| Current rules | +17.2% | +327.6% | -43.3% | 0.66 | 506 | 41% | +15.9% |
+| Old rules (3 × ATR trailing stop, no buys in a downtrend, sell below 50, no range limit) | -0.5% | -4.1% | -41.9% | 0.09 | 1924 | 35% | +0.2% |
+| Current rules, smaller amounts in more volatile stocks | +10.9% | +157.6% | -30.6% | 0.60 | 528 | 41% | +16.6% |
+| Current rules, half as many stocks | +16.4% | +299.0% | -49.6% | 0.64 | 244 | 44% | +16.1% |
+| Current rules + only profitable companies | +11.1% | +161.0% | -45.0% | 0.51 | 536 | 40% | +9.4% |
+| Current rules + only ROE of 15% or more | +11.9% | +179.2% | -39.4% | 0.55 | 549 | 40% | +9.7% |
+| Current rules + only P/E of 25 or less | +10.0% | +139.2% | -41.7% | 0.50 | 563 | 44% | +8.1% |
+| Hold the index | +12.1% | +183.5% | -33.9% | 0.70 | – | – | – |
 
 "Hold the index" is the S&P 500 with no costs and no dividends; the stock prices also exclude dividends, so the comparison is like for like.
 
@@ -26,7 +26,7 @@ The rule settings were the best of those tried on data up to Dec 2022, and the s
 | Period | Current rules | S&P 500 |
 |---|---:|---:|
 | To Dec 2022 (tuned) | +14.6% a year | +8.0% a year |
-| From Jan 2023 (test) | +21.2% a year | +17.3% a year |
+| From Jan 2023 (test) | +21.8% a year | +17.8% a year |
 
 ## Position size
 
@@ -34,9 +34,9 @@ The current rules put an equal amount in each of up to 40 stocks. Two alternativ
 
 | Strategy | Yearly return | Worst drop | Tuned period | Test period |
 |---|---:|---:|---:|---:|
-| Current rules | +17.0% | -43.3% | +14.6% | +21.2% |
-| Current rules, smaller amounts in more volatile stocks | +10.8% | -30.6% | +7.7% | +15.5% |
-| Current rules, half as many stocks | +16.1% | -49.6% | +10.6% | +24.7% |
+| Current rules | +17.2% | -43.3% | +14.6% | +21.8% |
+| Current rules, smaller amounts in more volatile stocks | +10.9% | -30.6% | +7.7% | +15.8% |
+| Current rules, half as many stocks | +16.4% | -49.6% | +10.6% | +25.3% |
 
 "Smaller amounts in more volatile stocks" scales each stock's amount by 2% divided by its average daily range as a share of the price, from half to double the equal amount. It gives smaller drops for a lower return: a choice for a cautious investor, not a free improvement. Holding fewer stocks made the swings bigger without raising the return in the tuned period, so keep the full number of stocks.
 
@@ -46,10 +46,10 @@ The same rules, but buying only companies that pass a test on their latest SEC f
 
 | Strategy | Tuned period | Test period |
 |---|---:|---:|
-| Current rules | +14.6% a year | +21.2% a year |
-| Current rules + only profitable companies | +2.1% a year | +24.0% a year |
-| Current rules + only ROE of 15% or more | +4.0% a year | +23.2% a year |
-| Current rules + only P/E of 25 or less | +4.2% a year | +18.0% a year |
+| Current rules | +14.6% a year | +21.8% a year |
+| Current rules + only profitable companies | +2.1% a year | +24.8% a year |
+| Current rules + only ROE of 15% or more | +4.0% a year | +23.8% a year |
+| Current rules + only P/E of 25 or less | +4.2% a year | +18.7% a year |
 
 No filter beat the current rules in both periods. Strong momentum stocks are often young or fast-growing companies with losses or high P/Es, and the filters screen out exactly those. So the report shows P/E, P/B, ROE and growth as context only.
 
@@ -66,11 +66,11 @@ No filter beat the current rules in both periods. Strong momentum stocks are oft
 | 2023 | +9.7% | +24.2% | -14.6% |
 | 2024 | +43.2% | +23.3% | +19.9% |
 | 2025 | +33.4% | +16.4% | +17.0% |
-| 2026 | -1.2% | +5.1% | -6.3% |
+| 2026 | +0.9% | +6.7% | -5.8% |
 
 ## Verdict
 
-Following the current rules returned +17.0% a year against +11.9% for the S&P 500, after costs. The rules beat the index. The worst drop along the way was -43.3%, so expect deep falls and size your money accordingly.
+Following the current rules returned +17.2% a year against +12.1% for the S&P 500, after costs. The rules beat the index. The worst drop along the way was -43.3%, so expect deep falls and size your money accordingly.
 
 What the tuning found: tight trailing stops (3 × ATR) sold good stocks on normal dips and were the biggest drag; sitting out market downtrends missed the rebounds; and the most erratic stocks (daily range above 5% of the price) hurt more than they helped.
 

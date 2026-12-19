@@ -1,6 +1,6 @@
 # Philippines (PSE) — market guide
 
-Data up to **Thu 17 Dec 2026**. Generated 18 Dec 2026.
+Data up to **Fri 18 Dec 2026**. Generated 19 Dec 2026.
 
 > This is an automated technical analysis of past prices, not licensed financial advice. Signals are probabilities, not certainties. Check the company news and fundamentals and size every position so a stop-out is affordable.
 
@@ -10,13 +10,13 @@ Most stocks fall with the market in a downtrend. Expect bigger swings and consid
 
 | | |
 |---|---|
-| PSEi | 5,560.05 |
-| vs 50-day average | -1.3% |
-| vs 200-day average | -5.8% |
-| 1 month / 3 months / 12 months | -2.5% / -8.5% / -3.4% |
-| RSI (14) | 48 |
+| PSEi | 5,597.12 |
+| vs 50-day average | -0.6% |
+| vs 200-day average | -5.1% |
+| 1 month / 3 months / 12 months | -0.6% / -7.9% / -2.8% |
+| RSI (14) | 50 |
 | Candles (last 3 days) | bullish marubozu |
-| Stocks above their 200-day average | 21% |
+| Stocks above their 200-day average | 25% |
 
 PSEi before the first recorded real value is rebuilt from the AETF PSEi-tracker ETF, scaled to index points.
 
@@ -28,7 +28,7 @@ Liquid stocks with a score of 70 or more, above their 200-day average, not overe
 
 ### Outside shocks
 
-**Shock rule ON since 2026-08-20.** Sell everything except mining, power and food stocks, and park the cash in a money-market fund or T-bills while you wait. The gauges have been calm for 15 trading days; the rule clears after 10 calm days with the PSEi back above its 50-day average.
+**Shock rule ON since 2026-08-20.** Sell everything except mining, power and food stocks, and park the cash in a money-market fund or T-bills while you wait. The gauges have been calm for 16 trading days; the rule clears after 10 calm days with the PSEi back above its 50-day average.
 
 Setting: sell everything except mining, power and food stocks; the list below shows only those.
 
@@ -46,33 +46,31 @@ Liquid stocks with the weakest scores: falling trend and lagging the market. If 
 
 | Stock | Name | Close | Min. buy | Score | 3 mo | 12 mo | RSI | P/E | P/B | ROE | Profit growth | Div yield | Recent candles |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| RCR | RL Commercial REIT, Inc. | ₱5.82 | ₱582 | 20 | -14% | -27% | 43 | 12.1 | 0.7 | +6% | +38% | 7.8% |  |
-| MRC | MRC Allied, Inc. | ₱0.57 | ₱570 | 20 | -14% | -31% | 49 | – | 0.5 | – | n/m | 0.0% | bullish marubozu |
-| GTCAP | GT Capital Holdings, Inc. | ₱428.00 | ₱4,280 | 21 | -1% | -25% | 44 | 3.2 | 0.3 | +10% | -10% | 3.2% |  |
-| PLUS | DigiPlus Interactive Corp. | ₱4.86 | ₱4,860 | 21 | -44% | -78% | 39 | 2.1 | 0.5 | +24% | -12% | 16.3% |  |
-| SMPH | SM Prime Holdings, Inc. | ₱16.20 | ₱1,620 | 21 | -7% | -27% | 44 | 9.7 | 0.9 | +10% | -5% | 2.6% | inverted hammer |
-| SCC | Semirara Mining and Power Corpor | ₱8.45 | ₱845 | 21 | -49% | -70% | 35 | 2.8 | 0.6 | +21% | +11% | 0.0% | bullish harami |
-| AREIT | AREIT, Inc. | ₱32.00 | ₱3,200 | 22 | -14% | -25% | 32 | – | 0.9 | – | +31% | 7.8% | inverted hammer, bullish harami |
-| DMC | DMCI Holdings, Inc. | ₱6.00 | ₱600 | 23 | -25% | -42% | 40 | 4.6 | 0.6 | +14% | +27% | 4.9% |  |
-| MBT | Metropolitan Bank & Trust Compan | ₱61.00 | ₱610 | 25 | -2% | -8% | 46 | 5.7 | 0.7 | +12% | -3% | 8.2% |  |
-| CNVRG | Converge Information and Communi | ₱7.83 | ₱783 | 25 | -15% | -51% | 35 | 5.3 | 0.9 | +16% | -9% | 6.1% |  |
-| SECB | Security Bank Corporation | ₱59.20 | ₱592 | 25 | -7% | -14% | 38 | 3.9 | 0.3 | +8% | +1% | 5.0% |  |
+| DMC | DMCI Holdings, Inc. | ₱5.60 | ₱560 | 13 | -32% | -46% | 32 | 4.6 | 0.6 | +14% | +27% | 4.9% |  |
+| SCC | Semirara Mining and Power Corpor | ₱8.40 | ₱840 | 16 | -58% | -71% | 35 | 2.8 | 0.6 | +21% | +11% | 0.0% | hammer, bullish harami |
+| CREIT | Citicore Energy REIT Corp. | ₱2.66 | ₱2,660 | 17 | -9% | -27% | 37 | 12.8 | 3.9 | +30% | -0% | 7.3% |  |
+| MRC | MRC Allied, Inc. | ₱0.56 | ₱560 | 19 | -16% | -35% | 45 | – | 0.5 | – | n/m | 0.0% | bullish marubozu |
+| PLUS | DigiPlus Interactive Corp. | ₱5.00 | ₱500 | 21 | -45% | -77% | 42 | 2.1 | 0.5 | +24% | -12% | 16.3% | bullish harami |
+| CNVRG | Converge Information and Communi | ₱8.00 | ₱800 | 21 | -12% | -49% | 42 | 5.3 | 0.9 | +16% | -9% | 6.1% | bullish engulfing |
+| GTCAP | GT Capital Holdings, Inc. | ₱421.20 | ₱4,212 | 23 | +2% | -25% | 42 | 3.2 | 0.3 | +10% | -10% | 3.2% |  |
+| AREIT | AREIT, Inc. | ₱32.50 | ₱3,250 | 23 | -13% | -24% | 39 | – | 0.9 | – | +31% | 7.8% | inverted hammer, bullish harami |
+| RCR | RL Commercial REIT, Inc. | ₱5.95 | ₱595 | 25 | -12% | -25% | 50 | 12.1 | 0.7 | +6% | +38% | 7.8% | bullish engulfing, bullish marubozu |
 
 ## Signals that have worked here
 
 From the history study ([full table](signals_ph.md)). Only these count in the score.
 
 - **breakout 52w high** (up): +0.84% vs the index over 10 days, right way 48% of 3,587 times — works as expected
-- **bullish marubozu** (up): -0.20% vs the index over 10 days, right way 43% of 8,032 times — works in reverse
-- **bullish engulfing** (up): -0.27% vs the index over 10 days, right way 44% of 5,384 times — works in reverse
-- **macd cross up** (up): -0.28% vs the index over 10 days, right way 44% of 8,730 times — works in reverse
-- **hammer** (up): -0.62% vs the index over 10 days, right way 44% of 4,816 times — works in reverse
+- **bullish marubozu** (up): -0.20% vs the index over 10 days, right way 43% of 8,033 times — works in reverse
+- **bullish engulfing** (up): -0.27% vs the index over 10 days, right way 44% of 5,385 times — works in reverse
+- **macd cross up** (up): -0.28% vs the index over 10 days, right way 44% of 8,732 times — works in reverse
+- **hammer** (up): -0.62% vs the index over 10 days, right way 44% of 4,817 times — works in reverse
 - **dragonfly doji** (up): -0.67% vs the index over 10 days, right way 42% of 2,556 times — works in reverse
 - **morning star** (up): -1.24% vs the index over 10 days, right way 36% of 459 times — works in reverse
 - **three white soldiers** (up): -1.66% vs the index over 10 days, right way 30% of 77 times — works in reverse
 - **gravestone doji** (down): +0.68% vs the index over 10 days, right way 52% of 1,419 times — works in reverse
-- **bearish marubozu** (down): +0.33% vs the index over 10 days, right way 49% of 10,019 times — works in reverse
-- **hanging man** (down): -0.25% vs the index over 10 days, right way 56% of 6,036 times — works as expected
+- **bearish marubozu** (down): +0.32% vs the index over 10 days, right way 49% of 10,021 times — works in reverse
+- **hanging man** (down): -0.25% vs the index over 10 days, right way 56% of 6,037 times — works as expected
 
 ## Has the score worked?
 
