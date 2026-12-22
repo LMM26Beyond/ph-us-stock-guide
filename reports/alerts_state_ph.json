@@ -1,7 +1,9 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-22",
  "regime": "Downtrend",
  "buys": [],
  "shock": true,
- "news": []
+ "news": [
+  "peso"
+ ]
 }

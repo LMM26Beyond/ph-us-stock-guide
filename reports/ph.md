@@ -1,6 +1,6 @@
 # Philippines (PSE) — market guide
 
-Data up to **Fri 18 Dec 2026**. Generated 19 Dec 2026.
+Data up to **Tue 22 Dec 2026**. Generated 22 Dec 2026.
 
 > This is an automated technical analysis of past prices, not licensed financial advice. Signals are probabilities, not certainties. Check the company news and fundamentals and size every position so a stop-out is affordable.
 
@@ -10,11 +10,11 @@ Most stocks fall with the market in a downtrend. Expect bigger swings and consid
 
 | | |
 |---|---|
-| PSEi | 5,597.12 |
-| vs 50-day average | -0.6% |
-| vs 200-day average | -5.1% |
-| 1 month / 3 months / 12 months | -0.6% / -7.9% / -2.8% |
-| RSI (14) | 50 |
+| PSEi | 5,573.63 |
+| vs 50-day average | -1.0% |
+| vs 200-day average | -5.5% |
+| 1 month / 3 months / 12 months | -0.4% / -7.4% / -4.5% |
+| RSI (14) | 49 |
 | Candles (last 3 days) | bullish marubozu |
 | Stocks above their 200-day average | 25% |
 
@@ -28,9 +28,13 @@ Liquid stocks with a score of 70 or more, above their 200-day average, not overe
 
 ### Outside shocks
 
-**Shock rule ON since 2026-08-20.** Sell everything except mining, power and food stocks, and park the cash in a money-market fund or T-bills while you wait. The gauges have been calm for 16 trading days; the rule clears after 10 calm days with the PSEi back above its 50-day average.
+**Shock rule ON since 2026-08-20.** Sell everything except mining, power and food stocks, and park the cash in a money-market fund or T-bills while you wait. The gauges have been calm for 17 trading days; the rule clears after 10 calm days with the PSEi back above its 50-day average.
 
 Setting: sell everything except mining, power and food stocks; the list below shows only those.
+
+News warning (peso): Philippine Peso Hits Record Low of 64.237 per Dollar Ahead of Holiday Week - BigGo Finance · Peso slumps to fresh record low - Philstar.com · PESO HITS NEW ALL-TIME LOW
+
+The Philippine peso sinks to a fresh all-time low of P64.23 against the US dollar on Monday, December 21, 2026. - Facebook
 
 Stocks that closed at the day's high on a wide range (candle Rule 1) are left off the list today: they fell within 10 days about 60% of the time.
 
@@ -46,30 +50,33 @@ Liquid stocks with the weakest scores: falling trend and lagging the market. If 
 
 | Stock | Name | Close | Min. buy | Score | 3 mo | 12 mo | RSI | P/E | P/B | ROE | Profit growth | Div yield | Recent candles |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| DMC | DMCI Holdings, Inc. | ₱5.60 | ₱560 | 13 | -32% | -46% | 32 | 4.6 | 0.6 | +14% | +27% | 4.9% |  |
-| SCC | Semirara Mining and Power Corpor | ₱8.40 | ₱840 | 16 | -58% | -71% | 35 | 2.8 | 0.6 | +21% | +11% | 0.0% | hammer, bullish harami |
-| CREIT | Citicore Energy REIT Corp. | ₱2.66 | ₱2,660 | 17 | -9% | -27% | 37 | 12.8 | 3.9 | +30% | -0% | 7.3% |  |
-| MRC | MRC Allied, Inc. | ₱0.56 | ₱560 | 19 | -16% | -35% | 45 | – | 0.5 | – | n/m | 0.0% | bullish marubozu |
-| PLUS | DigiPlus Interactive Corp. | ₱5.00 | ₱500 | 21 | -45% | -77% | 42 | 2.1 | 0.5 | +24% | -12% | 16.3% | bullish harami |
-| CNVRG | Converge Information and Communi | ₱8.00 | ₱800 | 21 | -12% | -49% | 42 | 5.3 | 0.9 | +16% | -9% | 6.1% | bullish engulfing |
-| GTCAP | GT Capital Holdings, Inc. | ₱421.20 | ₱4,212 | 23 | +2% | -25% | 42 | 3.2 | 0.3 | +10% | -10% | 3.2% |  |
-| AREIT | AREIT, Inc. | ₱32.50 | ₱3,250 | 23 | -13% | -24% | 39 | – | 0.9 | – | +31% | 7.8% | inverted hammer, bullish harami |
-| RCR | RL Commercial REIT, Inc. | ₱5.95 | ₱595 | 25 | -12% | -25% | 50 | 12.1 | 0.7 | +6% | +38% | 7.8% | bullish engulfing, bullish marubozu |
+| SCC | Semirara Mining and Power Corpor | ₱8.11 | ₱811 | 6 | -55% | -72% | 32 | 2.5 | 0.5 | +21% | +11% | 0.0% | hammer |
+| DMC | DMCI Holdings, Inc. | ₱5.29 | ₱529 | 12 | -35% | -49% | 28 | 4.4 | 0.6 | +14% | +27% | 5.4% |  |
+| RCR | RL Commercial REIT, Inc. | ₱5.60 | ₱560 | 13 | -19% | -30% | 37 | 11.9 | 0.7 | +6% | +38% | 7.7% | bearish marubozu, bullish engulfing, bullish marubozu |
+| PLUS | DigiPlus Interactive Corp. | ₱5.35 | ₱535 | 16 | -39% | -76% | 49 | 2.0 | 0.5 | +24% | -12% | 16.6% | bullish marubozu, bullish harami |
+| CREIT | Citicore Energy REIT Corp. | ₱2.68 | ₱2,680 | 18 | -5% | -27% | 40 | 12.4 | 3.8 | +30% | -0% | 7.6% |  |
+| CEB | Cebu Air, Inc. | ₱19.88 | ₱1,988 | 19 | -9% | -38% | 39 | loss | 3.0 | -255% | -236% | 0.0% | bullish engulfing |
+| MBT | Metropolitan Bank & Trust Compan | ₱61.00 | ₱610 | 21 | +1% | -6% | 47 | 5.6 | 0.7 | +12% | -3% | 8.0% | bearish marubozu, bullish engulfing, bullish marubozu |
+| CNVRG | Converge Information and Communi | ₱7.95 | ₱795 | 21 | -11% | -48% | 41 | 5.1 | 0.8 | +16% | -9% | 6.1% | bullish engulfing |
+| AREIT | AREIT, Inc. | ₱31.50 | ₱3,150 | 22 | -18% | -26% | 32 | – | 0.8 | – | +31% | 7.8% | inverted hammer, bullish harami |
+| BDO | BDO Unibank, Inc. | ₱119.20 | ₱1,192 | 24 | +5% | -3% | 45 | 7.4 | 1.0 | +13% | +1% | 4.5% | dragonfly doji |
+| GTCAP | GT Capital Holdings, Inc. | ₱418.00 | ₱4,180 | 24 | -1% | -25% | 40 | 3.0 | 0.3 | +10% | -10% | 3.4% |  |
+| MRC | MRC Allied, Inc. | ₱0.57 | ₱570 | 25 | -15% | -34% | 49 | – | 0.5 | – | n/m | 0.0% |  |
 
 ## Signals that have worked here
 
 From the history study ([full table](signals_ph.md)). Only these count in the score.
 
-- **breakout 52w high** (up): +0.84% vs the index over 10 days, right way 48% of 3,587 times — works as expected
-- **bullish marubozu** (up): -0.20% vs the index over 10 days, right way 43% of 8,033 times — works in reverse
-- **bullish engulfing** (up): -0.27% vs the index over 10 days, right way 44% of 5,385 times — works in reverse
+- **breakout 52w high** (up): +0.83% vs the index over 10 days, right way 48% of 3,588 times — works as expected
+- **bullish marubozu** (up): -0.21% vs the index over 10 days, right way 43% of 8,036 times — works in reverse
+- **bullish engulfing** (up): -0.27% vs the index over 10 days, right way 44% of 5,387 times — works in reverse
 - **macd cross up** (up): -0.28% vs the index over 10 days, right way 44% of 8,732 times — works in reverse
 - **hammer** (up): -0.62% vs the index over 10 days, right way 44% of 4,817 times — works in reverse
-- **dragonfly doji** (up): -0.67% vs the index over 10 days, right way 42% of 2,556 times — works in reverse
+- **dragonfly doji** (up): -0.67% vs the index over 10 days, right way 42% of 2,557 times — works in reverse
 - **morning star** (up): -1.24% vs the index over 10 days, right way 36% of 459 times — works in reverse
-- **three white soldiers** (up): -1.66% vs the index over 10 days, right way 30% of 77 times — works in reverse
-- **gravestone doji** (down): +0.68% vs the index over 10 days, right way 52% of 1,419 times — works in reverse
-- **bearish marubozu** (down): +0.32% vs the index over 10 days, right way 49% of 10,021 times — works in reverse
+- **three white soldiers** (up): -1.65% vs the index over 10 days, right way 30% of 77 times — works in reverse
+- **gravestone doji** (down): +0.69% vs the index over 10 days, right way 52% of 1,419 times — works in reverse
+- **bearish marubozu** (down): +0.33% vs the index over 10 days, right way 49% of 10,022 times — works in reverse
 - **hanging man** (down): -0.25% vs the index over 10 days, right way 56% of 6,037 times — works as expected
 
 ## Has the score worked?
