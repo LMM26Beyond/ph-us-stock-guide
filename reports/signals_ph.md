@@ -6,10 +6,10 @@ A signal is called *working* only if it appeared at least 30 times, its result i
 
 | Signal | Expects | Count | Excess 5d | Excess 10d | Excess 20d | Right way 10d | t | Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| breakout 52w high | up | 3,588 | +0.66% | +0.84% | +1.89% | 48% | +3.7 | works as expected |
+| breakout 52w high | up | 3,589 | +0.66% | +0.82% | +1.87% | 48% | +3.5 | works as expected |
 | golden cross | up | 744 | +0.32% | +0.22% | +0.08% | 48% | +0.7 | no reliable edge |
 | inverted hammer | up | 6,084 | +0.17% | +0.12% | +0.01% | 50% | +0.6 | no reliable edge |
-| volume surge up | up | 7,754 | -0.00% | +0.04% | +0.14% | 44% | -0.7 | no reliable edge |
+| volume surge up | up | 7,755 | -0.00% | +0.03% | +0.13% | 44% | -0.7 | no reliable edge |
 | bullish harami | up | 5,759 | +0.02% | +0.02% | +0.14% | 48% | +0.1 | no reliable edge |
 | rsi oversold exit | up | 2,955 | -0.09% | -0.09% | -0.02% | 46% | -2.1 | no reliable edge |
 | bullish marubozu | up | 8,037 | -0.26% | -0.21% | -0.13% | 43% | -2.3 | works in reverse |
