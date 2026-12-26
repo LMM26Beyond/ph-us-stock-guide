@@ -1,6 +1,6 @@
 # United States — market guide
 
-Data up to **Thu 24 Dec 2026**. Generated 25 Dec 2026.
+Data up to **Thu 24 Dec 2026**. Generated 26 Dec 2026.
 
 > This is an automated technical analysis of past prices, not licensed financial advice. Signals are probabilities, not certainties. Check the company news and fundamentals and size every position so a stop-out is affordable.
 
@@ -25,25 +25,25 @@ Liquid stocks with a score of 70 or more, above their 200-day average, not overe
 | Stock | Name | Close | Score | 3 mo | 12 mo | RSI | P/E | P/B | ROE | Profit growth | Div yield | Recent candles |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | IGR | CBRE Global Real Estate Income F | $11.01 | 90 | -7% | +158% | 57 | – | – | – | – | – |  |
-| PANW | Palo Alto Networks, Inc. - Commo | $500.95 | 89 | +34% | +166% | 72 | n/m | 14.3 | +1% | -73% | – |  |
-| HNGE | Hinge Health, Inc. Class A Commo | $131.26 | 89 | +37% | +169% | 66 | – | – | -176% | n/m | – |  |
-| OSPN | OneSpan Inc. - Common Stock | $26.38 | 89 | +48% | +106% | 63 | 13.4 | 3.5 | +26% | +28% | 0.5% |  |
-| CON | Concentra Group Holdings Parent, | $45.61 | 89 | +30% | +131% | 66 | 34.7 | 11.4 | +33% | -0% | 0.5% |  |
 | CRCT | Cricut, Inc. - Class A common st | $10.60 | 89 | +73% | +116% | 72 | – | – | +19% | +22% | – |  |
+| CON | Concentra Group Holdings Parent, | $45.61 | 89 | +30% | +131% | 66 | 34.7 | 11.4 | +33% | -0% | 0.5% |  |
+| OSPN | OneSpan Inc. - Common Stock | $26.38 | 89 | +48% | +106% | 63 | 13.4 | 3.5 | +26% | +28% | 0.5% |  |
 | ECO | Okeanis Eco Tankers Corp. Common | $89.93 | 89 | +15% | +176% | 60 | – | – | – | – | – | bullish marubozu, bullish marubozu |
+| PANW | Palo Alto Networks, Inc. - Commo | $500.95 | 89 | +34% | +166% | 72 | n/m | 14.3 | +1% | -73% | – |  |
 | FET | Forum Energy Technologies, Inc.  | $82.26 | 89 | -1% | +123% | 60 | loss | 3.0 | -3% | +93% | – | shooting star |
 | FIGS | FIGS, Inc. Class A Common Stock | $23.05 | 89 | +72% | +95% | 60 | – | – | +8% | n/m | – | shooting star |
 | PUBM | PubMatic, Inc. - Class A Common  | $24.85 | 89 | +34% | +178% | 71 | – | – | -6% | -216% | – | gravestone doji |
-| MLAB | Mesa Laboratories, Inc. - Common | $150.69 | 88 | +12% | +86% | 59 | n/m | 4.4 | +3% | +440% | – | bullish harami |
-| MGNI | Magnite, Inc. - Common Stock | $33.27 | 88 | +39% | +102% | 67 | 33.0 | 5.0 | +15% | n/m | – |  |
-| CLMB | Climb Global Solutions, Inc. - C | $47.35 | 88 | +50% | +75% | 65 | 41.4 | 6.6 | +16% | +15% | 1.4% | shooting star |
+| HNGE | Hinge Health, Inc. Class A Commo | $131.26 | 89 | +37% | +169% | 66 | – | – | -176% | n/m | – |  |
 | MTW | Manitowoc Company, Inc. (The) Co | $24.38 | 88 | +10% | +91% | 58 | n/m | 1.2 | +1% | -87% | 0.3% |  |
-| LFST | LifeStance Health Group, Inc. -  | $14.85 | 88 | +25% | +110% | 56 | n/m | 3.8 | +1% | +117% | – | bearish engulfing, evening star |
-| FRO | Frontline Plc Ordinary Shares | $51.32 | 88 | +8% | +139% | 60 | loss | 6.0 | -1% | -103% | 0.0% |  |
-| INSW | International Seaways, Inc. Comm | $109.31 | 88 | +3% | +128% | 59 | 18.1 | 2.4 | +13% | -26% | 2.7% | gravestone doji, bullish marubozu |
-| TRMD | TORM plc - Class A Common Stock | $38.14 | 88 | +11% | +97% | 60 | – | – | – | – | – |  |
-| NSIT | Insight Enterprises, Inc. - Comm | $172.72 | 88 | +9% | +115% | 56 | 31.6 | 3.2 | +10% | -37% | – | shooting star |
 | LPG | Dorian LPG Ltd. Common Stock | $50.09 | 88 | -6% | +109% | 56 | 11.1 | 1.5 | +14% | +115% | – |  |
+| LFST | LifeStance Health Group, Inc. -  | $14.85 | 88 | +25% | +110% | 56 | n/m | 3.8 | +1% | +117% | – | bearish engulfing, evening star |
+| CRL | Charles River Laboratories Inter | $360.28 | 88 | +23% | +78% | 61 | loss | 5.3 | -4% | n/m | – |  |
+| FRO | Frontline Plc Ordinary Shares | $51.32 | 88 | +8% | +139% | 60 | loss | 6.0 | -1% | -103% | 0.0% |  |
+| CMBT | CMB.TECH NV Ordinary Shares | $20.54 | 88 | +8% | +116% | 66 | – | – | – | – | – | shooting star, bullish marubozu |
+| CLMB | Climb Global Solutions, Inc. - C | $47.35 | 88 | +50% | +75% | 65 | 41.4 | 6.6 | +16% | +15% | 1.4% | shooting star |
+| NSIT | Insight Enterprises, Inc. - Comm | $172.72 | 88 | +9% | +115% | 56 | 31.6 | 3.2 | +10% | -37% | – | shooting star |
+| INSW | International Seaways, Inc. Comm | $109.31 | 88 | +3% | +128% | 59 | 18.1 | 2.4 | +13% | -26% | 2.7% | gravestone doji, bullish marubozu |
+| LILAK | Liberty Latin America Ltd. - Cla | $10.60 | 88 | +25% | +102% | 61 | – | – | -137% | +7% | – |  |
 
 **How much to buy.** Split the money you set aside for US stocks into 40 equal parts and put one part in each pick, working down the list as you have free parts: with $10,000 that is $250 a stock. Holding fewer stocks made the swings bigger without raising the return in [the back-test](backtest_us.md). Run the portfolio command with your cash in portfolio.csv to get share counts.
 
@@ -58,23 +58,23 @@ Liquid stocks with the weakest scores: falling trend and lagging the market. If 
 | BYND | Beyond Meat, Inc. - Common stock | $6.37 | 10 | -24% | -79% | 47 | 0.5 | loss | – | +237% | – |  |
 | BIOA | BioAge Labs, Inc. - Common Stock | $5.21 | 11 | -26% | -61% | 45 | loss | 0.7 | -23% | -13% | – |  |
 | AEHL | Antelope Enterprise Holdings Lim | $8.74 | 11 | -7% | -94% | 47 | – | – | – | – | – |  |
-| ARRY | Array Technologies, Inc. - Commo | $3.86 | 12 | -4% | -61% | 45 | loss | loss | – | +78% | – |  |
+| BROS | Dutch Bros Inc. Class A Common S | $32.54 | 12 | -14% | -49% | 40 | – | – | +10% | +126% | – |  |
+| RH | RH Common Stock | $56.89 | 12 | -54% | -69% | 21 | 8.6 | 9.3 | +108% | +72% | – | inverted hammer |
 | PZZA | Papa John's International, Inc.  | $16.86 | 12 | -14% | -57% | 43 | 18.2 | loss | – | -63% | 10.9% |  |
 | DFH | Dream Finders Homes, Inc. Class  | $6.43 | 12 | -43% | -64% | 32 | – | – | +15% | -35% | – |  |
-| RH | RH Common Stock | $56.89 | 12 | -54% | -69% | 21 | 8.6 | 9.3 | +108% | +72% | – | inverted hammer |
-| BROS | Dutch Bros Inc. Class A Common S | $32.54 | 12 | -14% | -49% | 40 | – | – | +10% | +126% | – |  |
-| GLUE | Monte Rosa Therapeutics, Inc. -  | $9.28 | 12 | -21% | -44% | 43 | loss | 1.6 | -8% | +47% | – |  |
-| HUBG | Hub Group, Inc. - Class A Common | $18.74 | 12 | -38% | -57% | 35 | 6.7 | 0.4 | +6% | -38% | – |  |
 | OLMA | Olema Oncology, Inc. - Common St | $7.39 | 12 | -16% | -73% | 42 | loss | 1.8 | -44% | -25% | – | piercing line |
+| HUBG | Hub Group, Inc. - Class A Common | $18.74 | 12 | -38% | -57% | 35 | 6.7 | 0.4 | +6% | -38% | – |  |
+| ARRY | Array Technologies, Inc. - Commo | $3.86 | 12 | -4% | -61% | 45 | loss | loss | – | +78% | – |  |
+| GLUE | Monte Rosa Therapeutics, Inc. -  | $9.28 | 12 | -21% | -44% | 43 | loss | 1.6 | -8% | +47% | – |  |
+| PWP | Perella Weinberg Partners - Clas | $8.06 | 13 | -44% | -53% | 25 | – | – | – | +155% | – |  |
 | LXEO | Lexeo Therapeutics, Inc. - Commo | $3.17 | 13 | -4% | -70% | 45 | loss | 1.2 | -46% | -2% | – |  |
 | QXO | QXO, Inc. Common Stock | $10.81 | 13 | -13% | -50% | 45 | loss | 0.7 | -2% | n/m | – |  |
 | BHF | Brighthouse Financial, Inc. - Co | $28.43 | 13 | -47% | -56% | 34 | 3.8 | 0.3 | +9% | +12% | – |  |
-| PWP | Perella Weinberg Partners - Clas | $8.06 | 13 | -44% | -53% | 25 | – | – | – | +155% | – |  |
 | BLDR | Builders FirstSource, Inc. Commo | $46.97 | 13 | -21% | -54% | 33 | 11.6 | 1.2 | +11% | -60% | – | hammer |
 | MBC | MasterBrand, Inc. Common Stock | $5.17 | 13 | -28% | -54% | 36 | 39.4 | 0.5 | +1% | -79% | – |  |
 | FIG | Figma, Inc. Class A Common Stock | $14.13 | 14 | -32% | -63% | 29 | – | – | -81% | -71% | – | hammer |
-| CELC | Celcuity Inc. - Common Stock | $60.89 | 14 | -23% | -41% | 43 | loss | loss | – | -58% | – |  |
-| DKS | Dick's Sporting Goods Inc Common | $127.23 | 14 | -7% | -39% | 39 | – | – | +17% | -27% | 3.8% |  |
+| ARWR | Arrowhead Pharmaceuticals, Inc.  | $44.27 | 14 | -33% | -37% | 38 | loss | n/m | -1439% | n/m | – | hammer |
+| VERA | Vera Therapeutics, Inc. - Class  | $29.52 | 14 | -9% | -45% | 47 | loss | 6.4 | -90% | -97% | – |  |
 
 ## Signals that have worked here
 
