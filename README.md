@@ -86,6 +86,39 @@ Settings → Pages → Source: **GitHub Actions**. To see it locally:
 `python -m stockguide dashboard`, then `python -m http.server -d site` and open
 http://localhost:8000.
 
+### Core map
+
+The top card shows your holdings and today's top picks as nodes around a
+glowing core that stands for the index. Colour is money (green in profit, red
+at a loss, ivory about even, gold a buy you don't own yet), the line's
+thickness is each holding's share of your money, the ring fills with your gain
+or loss (full at 20%), and the outer arc is the trend score with a tick at the
+sell line of 60. Each holding is labelled HOLD, or SELL once its score falls
+below 60. Below it: next update and rebalance dates, and how the signals did
+lately (last month-end's buy and avoid lists since then, candle calls over the
+last 30 trading days, and the paper account). "How to read the map" in the app
+explains every detail.
+
+Add your holdings under **My holdings** in the app. They are saved in the
+phone's browser only and never uploaded, so they don't end up in this public
+repository; enter them once on each device you use.
+
+### Replay
+
+The **Replay** card steps through the back-test's last 36 month-ends on the
+same core map: what the account held, how each holding stood against its buy
+price, and what it was about to sell or buy, with its growth against the index
+drawn up to that month. Use Prev, Play/Pause, Next, Restart or the slider.
+
+### Track record
+
+A paper account (`reports/track_<market>.json`) follows the rules from its
+first run onward: it buys the buy candidates, then on each month-end sells
+holdings scoring below 60 and fills free slots, at the next day's open with the
+back-test's costs and board lots. Its trades are written down as they happen,
+so unlike the back-test it can't be tuned after the fact. Its trades are added
+to the daily alerts.
+
 ### Candle outlook
 
 The app's **Candle outlook** card lists stocks whose last 3 candles formed a
@@ -108,6 +141,30 @@ joining or leaving the buy list, and a reminder on the month's last weekday,
 when the tested rules buy and sell. Days without changes post nothing. Close
 the issue or unsubscribe from it to stop the e-mails; a new one is opened on
 the next change if none is open.
+
+#### Telegram
+
+The same alerts can go to Telegram:
+
+1. In Telegram, message **@BotFather**, send `/newbot` and follow the prompts. It
+   gives you a token like `123456:ABC...`.
+2. Send your new bot any message (so it can find your chat).
+3. In the repository, Settings → Secrets and variables → Actions → New repository
+   secret: name `TELEGRAM_BOT_TOKEN`, value the token.
+4. Optional but steadier: open `https://api.telegram.org/bot<token>/getUpdates`,
+   copy `"chat":{"id": ...}` and add it as the secret `TELEGRAM_CHAT_ID`. Without
+   it the bot uses the newest chat that messaged it in the last day.
+
+Without the token the step does nothing.
+
+### Rules check (A/B)
+
+Every pull request that changes `stockguide/` is back-tested against the main
+branch on the same price data (`.github/workflows/rules-check.yml`), and the
+result is posted on the pull request: yearly return, worst drop, win rate and
+whether the trades are identical. A change that isn't meant to alter the rules
+must give identical trades. Locally: `python scripts/abtest.py dump out.json`
+in each checkout, then `python scripts/abtest.py compare base.json head.json`.
 
 To get the data locally: `gh release download data --pattern data.tar.gz && tar -xzf data.tar.gz`.
 
