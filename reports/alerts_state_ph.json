@@ -1,7 +1,16 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-29",
  "regime": "Downtrend",
- "buys": [],
- "shock": true,
- "news": []
+ "buys": [
+  "IMI",
+  "AGI",
+  "DD",
+  "MWIDE",
+  "PNB"
+ ],
+ "shock": false,
+ "news": [
+  "peso",
+  "war"
+ ]
 }
