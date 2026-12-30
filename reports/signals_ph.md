@@ -19,7 +19,7 @@ A signal is called *working* only if it appeared at least 30 times, its result i
 | hammer | up | 4,824 | -0.49% | -0.62% | -0.77% | 44% | -5.3 | works in reverse |
 | dragonfly doji | up | 2,560 | -0.49% | -0.67% | -0.76% | 42% | -5.3 | works in reverse |
 | morning star | up | 459 | -0.66% | -1.24% | -0.79% | 36% | -3.2 | works in reverse |
-| three white soldiers | up | 77 | -1.62% | -1.65% | -1.94% | 30% | -2.3 | works in reverse |
+| three white soldiers | up | 77 | -1.62% | -1.65% | -1.93% | 30% | -2.3 | works in reverse |
 | gravestone doji | down | 1,419 | +0.40% | +0.69% | +1.11% | 52% | +2.9 | works in reverse |
 | evening star | down | 473 | +0.44% | +0.49% | +0.69% | 46% | +1.2 | no reliable edge |
 | rsi overbought exit | down | 4,165 | +0.20% | +0.47% | +0.85% | 52% | +1.1 | no reliable edge |
