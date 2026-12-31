@@ -1,6 +1,6 @@
 # Philippines (PSE) — market guide
 
-Data up to **Tue 29 Dec 2026**. Generated 30 Dec 2026.
+Data up to **Tue 29 Dec 2026**. Generated 31 Dec 2026.
 
 > This is an automated technical analysis of past prices, not licensed financial advice. Signals are probabilities, not certainties. Check the company news and fundamentals and size every position so a stop-out is affordable.
 
@@ -30,7 +30,7 @@ Liquid stocks with a score of 70 or more, above their 200-day average, not overe
 
 No outside shock: oil, the peso, the US fear index (VIX) and US rates are all calm (last shock cleared 2026-12-23).
 
-News warning (war): Ukraine war briefing: Russian air strikes hit Kyiv ahead of New Year ceasefire - The Guardian · The Iran war tested crypto. Here's how Dubai and bitcoin fared - CNBC · Ukraine war briefing: Putin admits Russian missile entered Finland in ‘unintentional incident’ - The Guardian
+News warning (war): Gold Set for Worst Year Since 2013 as War and Rate Hikes Bite - Bloomberg.com · Pope Leo calls for ‘sincere and constructive’ US-Cuba talks after airstrikes · Cuban president vows never to surrender as world leaders condemn Trump’s airstrikes - The Guardian
 
 Stocks that closed at the day's high on a wide range (candle Rule 1) are left off the list today: they fell within 10 days about 60% of the time.
 
